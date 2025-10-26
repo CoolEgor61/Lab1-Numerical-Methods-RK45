@@ -1,0 +1,1386 @@
+#pragma once
+#include <math.h>
+
+namespace Graph {
+
+	using namespace System;
+	using namespace System::ComponentModel;
+	using namespace System::Collections;
+	using namespace System::Windows::Forms;
+	using namespace System::Data;
+	using namespace System::Drawing;
+	using namespace ZedGraph;
+
+	/// <summary>
+	/// Summary for MyForm
+	/// </summary>
+	public ref class MyForm : public System::Windows::Forms::Form
+	{
+	public:
+		MyForm(void)
+		{
+			InitializeComponent();
+			//
+			//TODO: Add the constructor code here
+			//
+		}
+
+	protected:
+		/// <summary>
+		/// Clean up any resources being used.
+		/// </summary>
+		~MyForm()
+		{
+			if (components)
+			{
+				delete components;
+			}
+		}
+	private: ZedGraph::ZedGraphControl^  zedGraphControl1;
+	private: System::Windows::Forms::Button^  button1;
+	private: System::Windows::Forms::DataGridView^  dataGridView1;
+	private: System::Windows::Forms::DataGridViewTextBoxColumn^ i; // Итерация
+	private: System::Windows::Forms::DataGridViewTextBoxColumn^  X; // X
+	private: System::Windows::Forms::DataGridViewTextBoxColumn^  F_1; // vn
+	private: System::Windows::Forms::DataGridViewTextBoxColumn^ F_11; // v'n
+	private: System::Windows::Forms::DataGridViewTextBoxColumn^ F_12; // vroof
+	private: System::Windows::Forms::DataGridViewTextBoxColumn^ F_121; // v'roof
+	private: System::Windows::Forms::DataGridViewTextBoxColumn^ F_1_minus_F_12; // vn-vroof
+	private: System::Windows::Forms::DataGridViewTextBoxColumn^ F_11_minus_F_121; // v'n-v'roof
+	private: System::Windows::Forms::DataGridViewTextBoxColumn^ OLP; // ОЛП vn
+	private: System::Windows::Forms::DataGridViewTextBoxColumn^ OLP1; // ОЛП v'n
+	private: System::Windows::Forms::DataGridViewTextBoxColumn^ hi; // Шаг vn
+	private: System::Windows::Forms::DataGridViewTextBoxColumn^ C1; // Кол-во удвоений vn
+	private: System::Windows::Forms::DataGridViewTextBoxColumn^ C2; // Кол-во делений vn
+	private: System::Windows::Forms::DataGridViewTextBoxColumn^ F_2; // Истинная траектория
+	private: System::Windows::Forms::DataGridViewTextBoxColumn^ absF_2_minus_F_1; // Ошибка
+	private: System::Windows::Forms::Label^  label1;
+	private: System::Windows::Forms::TextBox^  textBox1;
+	private: System::Windows::Forms::Label^  label2;
+	private: System::Windows::Forms::TextBox^  textBox2;
+	private: System::Windows::Forms::Label^  label3;
+	private: System::Windows::Forms::TextBox^  textBox3;
+
+
+
+
+
+	private: System::Windows::Forms::Label^ label6;
+	private: System::Windows::Forms::TextBox^ textBox6;
+
+
+	private: System::Windows::Forms::Label^ label8;
+	private: System::Windows::Forms::Label^ label9;
+	private: System::Windows::Forms::TextBox^ textBox8;
+	private: System::Windows::Forms::Label^ label10;
+	private: System::Windows::Forms::Label^ label11;
+	private: System::Windows::Forms::TextBox^ textBox9;
+	private: System::Windows::Forms::CheckBox^ checkBox1;
+	private: System::Windows::Forms::CheckBox^ checkBox2;
+	private: System::Windows::Forms::ComboBox^ comboBox1;
+	private: System::Windows::Forms::TextBox^ textBox4;
+	private: System::Windows::Forms::Label^ label4;
+	private: System::Windows::Forms::Label^ label5;
+	private: System::Windows::Forms::Label^ label7;
+	private: System::Windows::Forms::TextBox^ textBox5;
+	private: System::Windows::Forms::TextBox^ textBox7;
+	private: System::Windows::Forms::Button^ button3;
+	private: System::Windows::Forms::Label^ label12;
+	private: System::Windows::Forms::Label^ label13;
+	private: System::Windows::Forms::TextBox^ textBox10;
+	private: System::Windows::Forms::TextBox^ textBox11;
+	private: System::Windows::Forms::GroupBox^ groupBox1;
+	private: System::Windows::Forms::Label^ label17;
+	private: System::Windows::Forms::Label^ label16;
+	private: System::Windows::Forms::Label^ label15;
+	private: System::Windows::Forms::Label^ label14;
+	private: System::Windows::Forms::Label^ label19;
+	private: System::Windows::Forms::Label^ label18;
+	private: System::Windows::Forms::Label^ label21;
+	private: System::Windows::Forms::Label^ label20;
+	private: System::Windows::Forms::Label^ label22;
+	private: System::Windows::Forms::TextBox^ textBox12;
+	private: System::Windows::Forms::Label^ label23;
+	private: System::Windows::Forms::TextBox^ textBox13;
+	private: System::Windows::Forms::Label^ label24;
+	private: System::Windows::Forms::TextBox^ textBox14;
+	private: System::Windows::Forms::Label^ label25;
+	private: System::Windows::Forms::Label^ label26;
+	private: System::Windows::Forms::CheckBox^ checkBox3;
+
+
+
+
+	protected:
+	private: System::ComponentModel::IContainer^  components;
+
+	private:
+		/// <summary>
+		/// Required designer variable.
+		/// </summary>
+
+
+#pragma region Windows Form Designer generated code
+		/// <summary>
+		/// Required method for Designer support - do not modify
+		/// the contents of this method with the code editor.
+		/// </summary>
+		void InitializeComponent(void)
+		{
+			this->components = (gcnew System::ComponentModel::Container());
+			this->zedGraphControl1 = (gcnew ZedGraph::ZedGraphControl());
+			this->button1 = (gcnew System::Windows::Forms::Button());
+			this->dataGridView1 = (gcnew System::Windows::Forms::DataGridView());
+			this->i = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->X = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->F_1 = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->F_11 = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->F_12 = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->F_121 = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->F_1_minus_F_12 = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->F_11_minus_F_121 = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->OLP = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->OLP1 = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->hi = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->C1 = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->C2 = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->F_2 = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->absF_2_minus_F_1 = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->label1 = (gcnew System::Windows::Forms::Label());
+			this->textBox1 = (gcnew System::Windows::Forms::TextBox());
+			this->label2 = (gcnew System::Windows::Forms::Label());
+			this->textBox2 = (gcnew System::Windows::Forms::TextBox());
+			this->label3 = (gcnew System::Windows::Forms::Label());
+			this->textBox3 = (gcnew System::Windows::Forms::TextBox());
+			this->label6 = (gcnew System::Windows::Forms::Label());
+			this->textBox6 = (gcnew System::Windows::Forms::TextBox());
+			this->label8 = (gcnew System::Windows::Forms::Label());
+			this->label9 = (gcnew System::Windows::Forms::Label());
+			this->textBox8 = (gcnew System::Windows::Forms::TextBox());
+			this->label10 = (gcnew System::Windows::Forms::Label());
+			this->label11 = (gcnew System::Windows::Forms::Label());
+			this->textBox9 = (gcnew System::Windows::Forms::TextBox());
+			this->checkBox1 = (gcnew System::Windows::Forms::CheckBox());
+			this->checkBox2 = (gcnew System::Windows::Forms::CheckBox());
+			this->comboBox1 = (gcnew System::Windows::Forms::ComboBox());
+			this->textBox4 = (gcnew System::Windows::Forms::TextBox());
+			this->label4 = (gcnew System::Windows::Forms::Label());
+			this->label5 = (gcnew System::Windows::Forms::Label());
+			this->label7 = (gcnew System::Windows::Forms::Label());
+			this->textBox5 = (gcnew System::Windows::Forms::TextBox());
+			this->textBox7 = (gcnew System::Windows::Forms::TextBox());
+			this->button3 = (gcnew System::Windows::Forms::Button());
+			this->label12 = (gcnew System::Windows::Forms::Label());
+			this->label13 = (gcnew System::Windows::Forms::Label());
+			this->textBox10 = (gcnew System::Windows::Forms::TextBox());
+			this->textBox11 = (gcnew System::Windows::Forms::TextBox());
+			this->groupBox1 = (gcnew System::Windows::Forms::GroupBox());
+			this->label26 = (gcnew System::Windows::Forms::Label());
+			this->label25 = (gcnew System::Windows::Forms::Label());
+			this->label21 = (gcnew System::Windows::Forms::Label());
+			this->label20 = (gcnew System::Windows::Forms::Label());
+			this->label19 = (gcnew System::Windows::Forms::Label());
+			this->label18 = (gcnew System::Windows::Forms::Label());
+			this->label17 = (gcnew System::Windows::Forms::Label());
+			this->label16 = (gcnew System::Windows::Forms::Label());
+			this->label15 = (gcnew System::Windows::Forms::Label());
+			this->label14 = (gcnew System::Windows::Forms::Label());
+			this->label22 = (gcnew System::Windows::Forms::Label());
+			this->textBox12 = (gcnew System::Windows::Forms::TextBox());
+			this->label23 = (gcnew System::Windows::Forms::Label());
+			this->textBox13 = (gcnew System::Windows::Forms::TextBox());
+			this->label24 = (gcnew System::Windows::Forms::Label());
+			this->textBox14 = (gcnew System::Windows::Forms::TextBox());
+			this->checkBox3 = (gcnew System::Windows::Forms::CheckBox());
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dataGridView1))->BeginInit();
+			this->groupBox1->SuspendLayout();
+			this->SuspendLayout();
+			// 
+			// zedGraphControl1
+			// 
+			this->zedGraphControl1->Location = System::Drawing::Point(606, 232);
+			this->zedGraphControl1->Name = L"zedGraphControl1";
+			this->zedGraphControl1->ScrollGrace = 0;
+			this->zedGraphControl1->ScrollMaxX = 0;
+			this->zedGraphControl1->ScrollMaxY = 0;
+			this->zedGraphControl1->ScrollMaxY2 = 0;
+			this->zedGraphControl1->ScrollMinX = 0;
+			this->zedGraphControl1->ScrollMinY = 0;
+			this->zedGraphControl1->ScrollMinY2 = 0;
+			this->zedGraphControl1->Size = System::Drawing::Size(591, 383);
+			this->zedGraphControl1->TabIndex = 0;
+			this->zedGraphControl1->Load += gcnew System::EventHandler(this, &MyForm::zedGraphControl1_Load);
+			// 
+			// button1
+			// 
+			this->button1->Location = System::Drawing::Point(11, 137);
+			this->button1->Name = L"button1";
+			this->button1->Size = System::Drawing::Size(209, 49);
+			this->button1->TabIndex = 1;
+			this->button1->Text = L"Вычислить";
+			this->button1->UseVisualStyleBackColor = true;
+			this->button1->Click += gcnew System::EventHandler(this, &MyForm::button1_Click);
+			// 
+			// dataGridView1
+			// 
+			this->dataGridView1->ColumnHeadersHeightSizeMode = System::Windows::Forms::DataGridViewColumnHeadersHeightSizeMode::AutoSize;
+			this->dataGridView1->Columns->AddRange(gcnew cli::array< System::Windows::Forms::DataGridViewColumn^  >(15) {
+				this->i, this->X,
+					this->F_1, this->F_11, this->F_12, this->F_121, this->F_1_minus_F_12, this->F_11_minus_F_121, this->OLP, this->OLP1, this->hi,
+					this->C1, this->C2, this->F_2, this->absF_2_minus_F_1
+			});
+			this->dataGridView1->Location = System::Drawing::Point(12, 232);
+			this->dataGridView1->Name = L"dataGridView1";
+			this->dataGridView1->RowHeadersVisible = false;
+			this->dataGridView1->Size = System::Drawing::Size(591, 383);
+			this->dataGridView1->TabIndex = 2;
+			// 
+			// i
+			// 
+			this->i->HeaderText = L"i";
+			this->i->Name = L"i";
+			this->i->ReadOnly = true;
+			this->i->Width = 50;
+			// 
+			// X
+			// 
+			this->X->HeaderText = L"X";
+			this->X->Name = L"X";
+			this->X->ReadOnly = true;
+			this->X->Width = 75;
+			// 
+			// F_1
+			// 
+			this->F_1->HeaderText = L"vi";
+			this->F_1->Name = L"F_1";
+			this->F_1->ReadOnly = true;
+			this->F_1->Width = 135;
+			// 
+			// F_11
+			// 
+			this->F_11->HeaderText = L"v\'i";
+			this->F_11->Name = L"F_11";
+			this->F_11->ReadOnly = true;
+			this->F_11->Width = 135;
+			// 
+			// F_12
+			// 
+			this->F_12->HeaderText = L"v2i";
+			this->F_12->Name = L"F_12";
+			this->F_12->ReadOnly = true;
+			this->F_12->Width = 135;
+			// 
+			// F_121
+			// 
+			this->F_121->HeaderText = L"v\'2i";
+			this->F_121->Name = L"F_121";
+			this->F_121->ReadOnly = true;
+			this->F_121->Width = 135;
+			// 
+			// F_1_minus_F_12
+			// 
+			this->F_1_minus_F_12->HeaderText = L"vi-v2i";
+			this->F_1_minus_F_12->Name = L"F_1_minus_F_12";
+			this->F_1_minus_F_12->ReadOnly = true;
+			this->F_1_minus_F_12->Width = 135;
+			// 
+			// F_11_minus_F_121
+			// 
+			this->F_11_minus_F_121->HeaderText = L"v\'i-v\'2i";
+			this->F_11_minus_F_121->Name = L"F_11_minus_F_121";
+			this->F_11_minus_F_121->ReadOnly = true;
+			this->F_11_minus_F_121->Width = 135;
+			// 
+			// OLP
+			// 
+			this->OLP->HeaderText = L"ОЛП";
+			this->OLP->Name = L"OLP";
+			this->OLP->ReadOnly = true;
+			this->OLP->Width = 135;
+			// 
+			// OLP1
+			// 
+			this->OLP1->HeaderText = L"ОЛП\'";
+			this->OLP1->Name = L"OLP1";
+			this->OLP1->ReadOnly = true;
+			this->OLP1->Width = 135;
+			// 
+			// hi
+			// 
+			this->hi->HeaderText = L"hi";
+			this->hi->Name = L"hi";
+			this->hi->ReadOnly = true;
+			this->hi->Width = 75;
+			// 
+			// C1
+			// 
+			this->C1->HeaderText = L"C1";
+			this->C1->Name = L"C1";
+			this->C1->ReadOnly = true;
+			this->C1->Width = 50;
+			// 
+			// C2
+			// 
+			this->C2->HeaderText = L"C2";
+			this->C2->Name = L"C2";
+			this->C2->ReadOnly = true;
+			this->C2->Width = 50;
+			// 
+			// F_2
+			// 
+			this->F_2->HeaderText = L"ui";
+			this->F_2->Name = L"F_2";
+			this->F_2->ReadOnly = true;
+			this->F_2->Width = 135;
+			// 
+			// absF_2_minus_F_1
+			// 
+			this->absF_2_minus_F_1->HeaderText = L"abs(ui-vi)";
+			this->absF_2_minus_F_1->Name = L"absF_2_minus_F_1";
+			this->absF_2_minus_F_1->ReadOnly = true;
+			this->absF_2_minus_F_1->Width = 135;
+			// 
+			// label1
+			// 
+			this->label1->AutoSize = true;
+			this->label1->Location = System::Drawing::Point(12, 91);
+			this->label1->Name = L"label1";
+			this->label1->Size = System::Drawing::Size(28, 13);
+			this->label1->TabIndex = 3;
+			this->label1->Text = L"xmin";
+			// 
+			// textBox1
+			// 
+			this->textBox1->Location = System::Drawing::Point(42, 88);
+			this->textBox1->Name = L"textBox1";
+			this->textBox1->Size = System::Drawing::Size(75, 20);
+			this->textBox1->TabIndex = 4;
+			this->textBox1->Text = L"-0,5";
+			// 
+			// label2
+			// 
+			this->label2->AutoSize = true;
+			this->label2->Location = System::Drawing::Point(118, 91);
+			this->label2->Name = L"label2";
+			this->label2->Size = System::Drawing::Size(31, 13);
+			this->label2->TabIndex = 5;
+			this->label2->Text = L"xmax";
+			// 
+			// textBox2
+			// 
+			this->textBox2->Location = System::Drawing::Point(149, 88);
+			this->textBox2->Name = L"textBox2";
+			this->textBox2->Size = System::Drawing::Size(71, 20);
+			this->textBox2->TabIndex = 6;
+			this->textBox2->Text = L"1";
+			// 
+			// label3
+			// 
+			this->label3->AutoSize = true;
+			this->label3->Location = System::Drawing::Point(230, 127);
+			this->label3->Name = L"label3";
+			this->label3->Size = System::Drawing::Size(86, 13);
+			this->label3->TabIndex = 7;
+			this->label3->Text = L"Начальный шаг";
+			// 
+			// textBox3
+			// 
+			this->textBox3->Location = System::Drawing::Point(233, 143);
+			this->textBox3->Name = L"textBox3";
+			this->textBox3->Size = System::Drawing::Size(161, 20);
+			this->textBox3->TabIndex = 8;
+			this->textBox3->Text = L"0,01";
+			// 
+			// label6
+			// 
+			this->label6->AutoSize = true;
+			this->label6->Location = System::Drawing::Point(12, 67);
+			this->label6->Name = L"label6";
+			this->label6->Size = System::Drawing::Size(19, 13);
+			this->label6->TabIndex = 14;
+			this->label6->Text = L"u0";
+			// 
+			// textBox6
+			// 
+			this->textBox6->Location = System::Drawing::Point(37, 64);
+			this->textBox6->Name = L"textBox6";
+			this->textBox6->Size = System::Drawing::Size(29, 20);
+			this->textBox6->TabIndex = 15;
+			this->textBox6->Text = L"13";
+			// 
+			// label8
+			// 
+			this->label8->AutoSize = true;
+			this->label8->Location = System::Drawing::Point(9, 8);
+			this->label8->Name = L"label8";
+			this->label8->Size = System::Drawing::Size(43, 13);
+			this->label8->TabIndex = 18;
+			this->label8->Text = L"Задача";
+			// 
+			// label9
+			// 
+			this->label9->AutoSize = true;
+			this->label9->Location = System::Drawing::Point(9, 48);
+			this->label9->Name = L"label9";
+			this->label9->Size = System::Drawing::Size(108, 13);
+			this->label9->TabIndex = 19;
+			this->label9->Text = L"Начальные условия";
+			// 
+			// textBox8
+			// 
+			this->textBox8->Location = System::Drawing::Point(233, 104);
+			this->textBox8->Name = L"textBox8";
+			this->textBox8->Size = System::Drawing::Size(161, 20);
+			this->textBox8->TabIndex = 20;
+			this->textBox8->Text = L"100000";
+			// 
+			// label10
+			// 
+			this->label10->AutoSize = true;
+			this->label10->Location = System::Drawing::Point(230, 88);
+			this->label10->Name = L"label10";
+			this->label10->Size = System::Drawing::Size(103, 13);
+			this->label10->TabIndex = 21;
+			this->label10->Text = L"Макс. число шагов";
+			// 
+			// label11
+			// 
+			this->label11->AutoSize = true;
+			this->label11->Location = System::Drawing::Point(230, 48);
+			this->label11->Name = L"label11";
+			this->label11->Size = System::Drawing::Size(148, 13);
+			this->label11->TabIndex = 22;
+			this->label11->Text = L"Контроль лок. погрешности";
+			// 
+			// textBox9
+			// 
+			this->textBox9->Location = System::Drawing::Point(233, 64);
+			this->textBox9->Name = L"textBox9";
+			this->textBox9->Size = System::Drawing::Size(161, 20);
+			this->textBox9->TabIndex = 23;
+			this->textBox9->Text = L"0,00001";
+			// 
+			// checkBox1
+			// 
+			this->checkBox1->AutoSize = true;
+			this->checkBox1->Location = System::Drawing::Point(233, 169);
+			this->checkBox1->Name = L"checkBox1";
+			this->checkBox1->Size = System::Drawing::Size(202, 17);
+			this->checkBox1->TabIndex = 24;
+			this->checkBox1->Text = L"Контролировать лок. погрешность";
+			this->checkBox1->UseVisualStyleBackColor = true;
+			// 
+			// checkBox2
+			// 
+			this->checkBox2->AutoSize = true;
+			this->checkBox2->Checked = true;
+			this->checkBox2->CheckState = System::Windows::Forms::CheckState::Checked;
+			this->checkBox2->Location = System::Drawing::Point(15, 114);
+			this->checkBox2->Name = L"checkBox2";
+			this->checkBox2->Size = System::Drawing::Size(171, 17);
+			this->checkBox2->TabIndex = 25;
+			this->checkBox2->Text = L"Рисовать истинное решение";
+			this->checkBox2->UseVisualStyleBackColor = true;
+			// 
+			// comboBox1
+			// 
+			this->comboBox1->FormattingEnabled = true;
+			this->comboBox1->Items->AddRange(gcnew cli::array< System::Object^  >(3) { L"Тестовая", L"Основная 1", L"Основная 2" });
+			this->comboBox1->Location = System::Drawing::Point(12, 24);
+			this->comboBox1->Name = L"comboBox1";
+			this->comboBox1->Size = System::Drawing::Size(208, 21);
+			this->comboBox1->TabIndex = 26;
+			this->comboBox1->Text = L"Тестовая";
+			this->comboBox1->SelectedIndexChanged += gcnew System::EventHandler(this, &MyForm::comboBox1_SelectedIndexChanged);
+			this->comboBox1->TextUpdate += gcnew System::EventHandler(this, &MyForm::comboBox1_TextUpdate);
+			this->comboBox1->TextChanged += gcnew System::EventHandler(this, &MyForm::comboBox1_TextChanged);
+			// 
+			// textBox4
+			// 
+			this->textBox4->Location = System::Drawing::Point(233, 25);
+			this->textBox4->Name = L"textBox4";
+			this->textBox4->Size = System::Drawing::Size(161, 20);
+			this->textBox4->TabIndex = 27;
+			this->textBox4->Text = L"0,00001";
+			// 
+			// label4
+			// 
+			this->label4->AutoSize = true;
+			this->label4->Location = System::Drawing::Point(230, 9);
+			this->label4->Name = L"label4";
+			this->label4->Size = System::Drawing::Size(152, 13);
+			this->label4->TabIndex = 28;
+			this->label4->Text = L"Точность выхода на границу";
+			// 
+			// label5
+			// 
+			this->label5->AutoSize = true;
+			this->label5->Location = System::Drawing::Point(406, 9);
+			this->label5->Name = L"label5";
+			this->label5->Size = System::Drawing::Size(53, 13);
+			this->label5->TabIndex = 29;
+			this->label5->Text = L"new Xmin";
+			// 
+			// label7
+			// 
+			this->label7->AutoSize = true;
+			this->label7->Location = System::Drawing::Point(479, 9);
+			this->label7->Name = L"label7";
+			this->label7->Size = System::Drawing::Size(56, 13);
+			this->label7->TabIndex = 30;
+			this->label7->Text = L"new Xmax";
+			// 
+			// textBox5
+			// 
+			this->textBox5->Location = System::Drawing::Point(409, 25);
+			this->textBox5->Name = L"textBox5";
+			this->textBox5->Size = System::Drawing::Size(64, 20);
+			this->textBox5->TabIndex = 31;
+			this->textBox5->Text = L"0";
+			// 
+			// textBox7
+			// 
+			this->textBox7->Location = System::Drawing::Point(479, 25);
+			this->textBox7->Name = L"textBox7";
+			this->textBox7->Size = System::Drawing::Size(69, 20);
+			this->textBox7->TabIndex = 32;
+			this->textBox7->Text = L"5";
+			// 
+			// button3
+			// 
+			this->button3->Location = System::Drawing::Point(409, 91);
+			this->button3->Name = L"button3";
+			this->button3->Size = System::Drawing::Size(139, 33);
+			this->button3->TabIndex = 33;
+			this->button3->Text = L"Масштабировать";
+			this->button3->UseVisualStyleBackColor = true;
+			this->button3->Click += gcnew System::EventHandler(this, &MyForm::button3_Click);
+			// 
+			// label12
+			// 
+			this->label12->AutoSize = true;
+			this->label12->Location = System::Drawing::Point(406, 47);
+			this->label12->Name = L"label12";
+			this->label12->Size = System::Drawing::Size(53, 13);
+			this->label12->TabIndex = 34;
+			this->label12->Text = L"new Ymin";
+			// 
+			// label13
+			// 
+			this->label13->AutoSize = true;
+			this->label13->Location = System::Drawing::Point(476, 48);
+			this->label13->Name = L"label13";
+			this->label13->Size = System::Drawing::Size(56, 13);
+			this->label13->TabIndex = 35;
+			this->label13->Text = L"new Ymax";
+			// 
+			// textBox10
+			// 
+			this->textBox10->Location = System::Drawing::Point(409, 64);
+			this->textBox10->Name = L"textBox10";
+			this->textBox10->Size = System::Drawing::Size(64, 20);
+			this->textBox10->TabIndex = 36;
+			this->textBox10->Text = L"0";
+			// 
+			// textBox11
+			// 
+			this->textBox11->Location = System::Drawing::Point(479, 64);
+			this->textBox11->Name = L"textBox11";
+			this->textBox11->Size = System::Drawing::Size(69, 20);
+			this->textBox11->TabIndex = 37;
+			this->textBox11->Text = L"1,2";
+			// 
+			// groupBox1
+			// 
+			this->groupBox1->Controls->Add(this->label26);
+			this->groupBox1->Controls->Add(this->label25);
+			this->groupBox1->Controls->Add(this->label21);
+			this->groupBox1->Controls->Add(this->label20);
+			this->groupBox1->Controls->Add(this->label19);
+			this->groupBox1->Controls->Add(this->label18);
+			this->groupBox1->Controls->Add(this->label17);
+			this->groupBox1->Controls->Add(this->label16);
+			this->groupBox1->Controls->Add(this->label15);
+			this->groupBox1->Controls->Add(this->label14);
+			this->groupBox1->Location = System::Drawing::Point(606, 8);
+			this->groupBox1->Name = L"groupBox1";
+			this->groupBox1->Size = System::Drawing::Size(591, 218);
+			this->groupBox1->TabIndex = 38;
+			this->groupBox1->TabStop = false;
+			this->groupBox1->Text = L"Справка";
+			// 
+			// label26
+			// 
+			this->label26->AutoSize = true;
+			this->label26->Location = System::Drawing::Point(6, 52);
+			this->label26->Name = L"label26";
+			this->label26->Size = System::Drawing::Size(0, 13);
+			this->label26->TabIndex = 9;
+			// 
+			// label25
+			// 
+			this->label25->AutoSize = true;
+			this->label25->Location = System::Drawing::Point(6, 39);
+			this->label25->Name = L"label25";
+			this->label25->Size = System::Drawing::Size(0, 13);
+			this->label25->TabIndex = 8;
+			// 
+			// label21
+			// 
+			this->label21->AutoSize = true;
+			this->label21->Location = System::Drawing::Point(6, 178);
+			this->label21->Name = L"label21";
+			this->label21->Size = System::Drawing::Size(0, 13);
+			this->label21->TabIndex = 7;
+			// 
+			// label20
+			// 
+			this->label20->AutoSize = true;
+			this->label20->Location = System::Drawing::Point(6, 165);
+			this->label20->Name = L"label20";
+			this->label20->Size = System::Drawing::Size(0, 13);
+			this->label20->TabIndex = 6;
+			// 
+			// label19
+			// 
+			this->label19->AutoSize = true;
+			this->label19->Location = System::Drawing::Point(6, 117);
+			this->label19->Name = L"label19";
+			this->label19->Size = System::Drawing::Size(0, 13);
+			this->label19->TabIndex = 5;
+			// 
+			// label18
+			// 
+			this->label18->AutoSize = true;
+			this->label18->Location = System::Drawing::Point(6, 104);
+			this->label18->Name = L"label18";
+			this->label18->Size = System::Drawing::Size(0, 13);
+			this->label18->TabIndex = 4;
+			// 
+			// label17
+			// 
+			this->label17->AutoSize = true;
+			this->label17->Location = System::Drawing::Point(6, 91);
+			this->label17->Name = L"label17";
+			this->label17->Size = System::Drawing::Size(0, 13);
+			this->label17->TabIndex = 3;
+			// 
+			// label16
+			// 
+			this->label16->AutoSize = true;
+			this->label16->Location = System::Drawing::Point(6, 78);
+			this->label16->Name = L"label16";
+			this->label16->Size = System::Drawing::Size(0, 13);
+			this->label16->TabIndex = 2;
+			// 
+			// label15
+			// 
+			this->label15->AutoSize = true;
+			this->label15->Location = System::Drawing::Point(6, 65);
+			this->label15->Name = L"label15";
+			this->label15->Size = System::Drawing::Size(0, 13);
+			this->label15->TabIndex = 1;
+			// 
+			// label14
+			// 
+			this->label14->AutoSize = true;
+			this->label14->Location = System::Drawing::Point(6, 26);
+			this->label14->Name = L"label14";
+			this->label14->Size = System::Drawing::Size(0, 13);
+			this->label14->TabIndex = 0;
+			// 
+			// label22
+			// 
+			this->label22->AutoSize = true;
+			this->label22->Location = System::Drawing::Point(69, 67);
+			this->label22->Name = L"label22";
+			this->label22->Size = System::Drawing::Size(21, 13);
+			this->label22->TabIndex = 39;
+			this->label22->Text = L"u\'0";
+			// 
+			// textBox12
+			// 
+			this->textBox12->Location = System::Drawing::Point(93, 64);
+			this->textBox12->Name = L"textBox12";
+			this->textBox12->Size = System::Drawing::Size(28, 20);
+			this->textBox12->TabIndex = 40;
+			this->textBox12->Text = L"13";
+			// 
+			// label23
+			// 
+			this->label23->AutoSize = true;
+			this->label23->Location = System::Drawing::Point(123, 67);
+			this->label23->Name = L"label23";
+			this->label23->Size = System::Drawing::Size(13, 13);
+			this->label23->TabIndex = 41;
+			this->label23->Text = L"a";
+			// 
+			// textBox13
+			// 
+			this->textBox13->Location = System::Drawing::Point(142, 64);
+			this->textBox13->Name = L"textBox13";
+			this->textBox13->Size = System::Drawing::Size(29, 20);
+			this->textBox13->TabIndex = 42;
+			this->textBox13->Text = L"1";
+			// 
+			// label24
+			// 
+			this->label24->AutoSize = true;
+			this->label24->Location = System::Drawing::Point(177, 67);
+			this->label24->Name = L"label24";
+			this->label24->Size = System::Drawing::Size(13, 13);
+			this->label24->TabIndex = 43;
+			this->label24->Text = L"b";
+			// 
+			// textBox14
+			// 
+			this->textBox14->Location = System::Drawing::Point(193, 64);
+			this->textBox14->Name = L"textBox14";
+			this->textBox14->Size = System::Drawing::Size(27, 20);
+			this->textBox14->TabIndex = 44;
+			this->textBox14->Text = L"1";
+			// 
+			// checkBox3
+			// 
+			this->checkBox3->AutoSize = true;
+			this->checkBox3->Enabled = false;
+			this->checkBox3->Location = System::Drawing::Point(233, 186);
+			this->checkBox3->Name = L"checkBox3";
+			this->checkBox3->Size = System::Drawing::Size(118, 17);
+			this->checkBox3->TabIndex = 45;
+			this->checkBox3->Text = L"Фазовый портрет";
+			this->checkBox3->UseVisualStyleBackColor = true;
+			// 
+			// MyForm
+			// 
+			this->AutoScaleDimensions = System::Drawing::SizeF(6, 13);
+			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
+			this->ClientSize = System::Drawing::Size(1209, 627);
+			this->Controls->Add(this->checkBox3);
+			this->Controls->Add(this->textBox14);
+			this->Controls->Add(this->label24);
+			this->Controls->Add(this->textBox13);
+			this->Controls->Add(this->label23);
+			this->Controls->Add(this->textBox12);
+			this->Controls->Add(this->label22);
+			this->Controls->Add(this->groupBox1);
+			this->Controls->Add(this->textBox11);
+			this->Controls->Add(this->textBox10);
+			this->Controls->Add(this->label13);
+			this->Controls->Add(this->label12);
+			this->Controls->Add(this->button3);
+			this->Controls->Add(this->textBox7);
+			this->Controls->Add(this->textBox5);
+			this->Controls->Add(this->label7);
+			this->Controls->Add(this->label5);
+			this->Controls->Add(this->label4);
+			this->Controls->Add(this->textBox4);
+			this->Controls->Add(this->comboBox1);
+			this->Controls->Add(this->checkBox2);
+			this->Controls->Add(this->checkBox1);
+			this->Controls->Add(this->textBox9);
+			this->Controls->Add(this->label11);
+			this->Controls->Add(this->label10);
+			this->Controls->Add(this->textBox8);
+			this->Controls->Add(this->label9);
+			this->Controls->Add(this->label8);
+			this->Controls->Add(this->textBox6);
+			this->Controls->Add(this->label6);
+			this->Controls->Add(this->textBox3);
+			this->Controls->Add(this->label3);
+			this->Controls->Add(this->textBox2);
+			this->Controls->Add(this->label2);
+			this->Controls->Add(this->textBox1);
+			this->Controls->Add(this->label1);
+			this->Controls->Add(this->dataGridView1);
+			this->Controls->Add(this->button1);
+			this->Controls->Add(this->zedGraphControl1);
+			this->Name = L"MyForm";
+			this->Text = L"Lab1 RK45";
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dataGridView1))->EndInit();
+			this->groupBox1->ResumeLayout(false);
+			this->groupBox1->PerformLayout();
+			this->ResumeLayout(false);
+			this->PerformLayout();
+
+		}
+#pragma endregion
+	private:
+
+		double rhs1(double x, double u) {
+			// dU/dx = (-1)^7 * 7/2 u;
+			// RK45;
+
+			return (- 7. / 2.)* u;
+
+		}
+
+		double rhs2(double x, double u) {
+
+			// Для основной задачи 1
+			// dU/dx = f(x)*u^2+u-u^3*sin10x rhs
+			// f(x) = 1 / (1+3x+x^2)
+			// U(0) = u0
+			// RK45;
+
+			double f = 1. / (1. + 3. * x + x * x);
+			return f * u* u + u - u * u * u * sin(10.*x);
+		}
+
+		double rhs31(double x, double u, double a, double b) {
+
+			// dU/dx = y
+			// dy/dx = - g(x, u, u')
+			// // g(x, u, u') = a*sqrt((u')^2+1)+b
+			// U(0) = u0, U'(0) = u'0
+			// RK45
+
+			return u;
+		}
+
+		double rhs32(double x, double u, double a, double b) {
+
+			// d2U/dx^2 = -g(x,u,u')
+			// U(0) = u0, U'(0) = u'0
+			// g(x, u, u') = a*sqrt((u')^2+1)+b
+			// RK45;
+
+			return -(a*sqrt(u*u+1)+b);
+		}
+
+		double test1(double x, double h, double vn){
+
+			// dU/dx = (-1)^7 * 7/2 u;
+			// RK45;
+
+			double k1 = rhs1(x, vn);
+			double k2 = rhs1(x + h / 2., vn + h * k1 / 2.);
+			double k3 = rhs1(x + h / 2., vn + h * k2 / 2.);
+			double k4 = rhs1(x + h, vn + h * k3);
+
+			double v = vn + h / 6. * (k1 + 2. * k2 + 2. * k3 + k4);
+
+			return v;
+		}
+
+		double sol1(double x, double c1){
+
+			// dU/dx = (-1)^7 * 7/2 u;
+			// U = c1* e ^ (-7x/2);
+
+			return c1 * exp(-7.*x/2.);
+		}
+
+		double main1(double x, double h, double vn){
+			
+			// dU/dx = f(x)*u^2+u-u^3*sin10x
+			// f(x) = 1 / (1+3x+x^2)
+			// U(0) = u0
+			// RK45;
+
+			double k1 = rhs2(x, vn);
+			double k2 = rhs2(x + h / 2., vn + h * k1 / 2.);
+			double k3 = rhs2(x + h / 2., vn + h * k2 / 2.);
+			double k4 = rhs2(x + h, vn + h * k3);
+
+			double v = vn + h / 6. * (k1 + 2. * k2 + 2. * k3 + k4);
+
+			return v;
+		}
+
+		double main21(double x, double h, double vn, double a, double b){
+			
+			// d2U/dx^2 + g(x,u,u') = 0
+			// U(0) = u0, U'(0) = u'0
+			// g(x, u, u') = a*sqrt((u')^2+1)+b
+			// RK45;
+
+			double k1 = rhs31(x, vn, a , b);
+			double k2 = rhs31(x + h / 2., vn + h * k1 / 2., a , b);
+			double k3 = rhs31(x + h / 2., vn + h * k2 / 2., a , b);
+			double k4 = rhs31(x + h, vn + h * k3, a , b);
+
+			double v = vn + h / 6. * (k1 + 2. * k2 + 2. * k3 + k4);
+
+			return v;
+
+			return 0;
+		}
+
+		double main22(double x, double h, double vn, double a, double b) {
+
+			// d2U/dx^2 + g(x,u,u') = 0
+			// U(0) = u0, U'(0) = u'0
+			// g(x, u, u') = a*sqrt((u')^2+1)+b
+			// RK45;
+
+			double k1 = rhs32(x, vn, a, b);
+			double k2 = rhs32(x + h / 2., vn + h * k1 / 2., a, b);
+			double k3 = rhs32(x + h / 2., vn + h * k2 / 2., a, b);
+			double k4 = rhs32(x + h, vn + h * k3, a, b);
+
+			double v = vn + h / 6. * (k1 + 2. * k2 + 2. * k3 + k4);
+
+			return v;
+
+			return 0;
+		}
+
+	private: System::Void button1_Click(System::Object^  sender, System::EventArgs^  e) {
+
+		GraphPane^ panel = zedGraphControl1->GraphPane;
+		panel->CurveList->Clear();
+		PointPairList^ f1_list = gcnew ZedGraph::PointPairList();
+		PointPairList^ f2_list = gcnew ZedGraph::PointPairList();
+		PointPairList^ f3_list = gcnew ZedGraph::PointPairList();
+
+		f1_list->Clear();
+		f2_list->Clear();
+		f3_list->Clear();
+		dataGridView1->Rows->Clear();
+
+		// Интервал, где есть данные
+		double xmin = Convert::ToDouble(textBox1->Text);
+		double xmax = Convert::ToDouble(textBox2->Text);
+
+		double h = Convert::ToDouble(textBox3->Text);
+		double h1 = Convert::ToDouble(textBox3->Text);
+
+		double u0 = Convert::ToDouble(textBox6->Text);
+		double u01 = Convert::ToDouble(textBox12->Text);
+		double cnst = u0;
+
+		double xmin_limit = xmin - h;
+		double xmax_limit = xmax + h;
+		double Nmax = Convert::ToDouble(textBox8->Text);
+		double eps = Convert::ToDouble(textBox9->Text);
+		double egr = Convert::ToDouble(textBox4->Text);
+		double a = Convert::ToDouble(textBox13->Text);
+		double b = Convert::ToDouble(textBox14->Text);
+/*
+		double ymin_limit = -1.0;
+		double ymax_limit = 100.0;
+*/
+		// Список точек
+		int i = 0;
+		double vn = u0, vn1 = u01;
+		double vroof = vn;
+		double vroof1 = vn;
+		double sol = u0;
+		double xprev = 0.;
+		double x = 0.;
+		double s = 0.;
+		double s1 = 0., s2 = 0.;
+		bool accept1, accept2;
+		int C1 = 0, C2 = 0;
+		int countdoub = 0, countdiv = 0;
+		double maxh = 0., minh = h;
+		double maxerr = 0., xerr = 0., x2 = x + h, x3 = 0., maxolp = 0.;
+		if (comboBox1->Text == "Тестовая")
+		{
+			dataGridView1->Columns[3]->Visible = false;
+			dataGridView1->Columns[5]->Visible = false;
+			dataGridView1->Columns[7]->Visible = false;
+			dataGridView1->Columns[9]->Visible = false;
+			dataGridView1->Columns[13]->Visible = true;
+			dataGridView1->Columns[14]->Visible = true;
+			dataGridView1->Rows->Add();
+			dataGridView1->Rows[i]->Cells[0]->Value = i;
+			dataGridView1->Rows[i]->Cells[1]->Value = x;
+			dataGridView1->Rows[i]->Cells[2]->Value = floor(vn*10000000000000000)/10000000000000000;
+			dataGridView1->Rows[i]->Cells[4]->Value = floor(vroof*10000000000000000)/10000000000000000;
+			dataGridView1->Rows[i]->Cells[6]->Value = floor((vn - vroof)*10000000000000000)/10000000000000000;
+			dataGridView1->Rows[i]->Cells[8]->Value = floor(2 * 2 * 2 * 2 * s * 10000000000000000)/ 10000000000000000;
+			dataGridView1->Rows[i]->Cells[10]->Value = floor((x - xprev)* 10000000000000000)/ 10000000000000000;
+			dataGridView1->Rows[i]->Cells[11]->Value = C1;
+			dataGridView1->Rows[i]->Cells[12]->Value = C2;
+			dataGridView1->Rows[i]->Cells[13]->Value = floor(sol* 10000000000000000)/ 10000000000000000;
+			dataGridView1->Rows[i]->Cells[14]->Value = floor(fabs(sol - vn)* 10000000000000000)/ 10000000000000000;
+			x = x + h; i++;
+			while (i < Nmax && (xmax - x) >= egr && !(x >= xmax) && (x - xprev) != 0 && vn != INFINITY)
+			{
+				accept1 = 1;
+				double halfRK = test1(x, h / 2., vn);
+				vroof = test1(x + h / 2., h / 2., halfRK);
+				s = (vroof - test1(x, h, vn)) / (2. * 2. * 2. * 2. - 1.);
+				if (checkBox1->Checked == true)
+				{
+					double abss = fabs(s);
+					if (abss > eps)
+					{
+						h = h / 2.;
+						accept1 = 0;
+						C2 = 1;
+						countdiv++;
+					}
+					else if (abss < eps / (2. * 2. * 2. * 2. * 2.))
+					{
+						vn = test1(x, h, vn);
+						h = 2. * h;
+						C1 = 1;
+						countdoub++;
+					}
+					else
+					{
+						vn = test1(x, h, vn);
+					}
+				}
+				else
+				{
+					vn = test1(x, h, vn);
+				}
+				//Печать в таблицу
+				if (accept1 == 1)
+				{
+					sol = sol1(x, cnst);
+					if (fabs(sol - vn) > maxerr)
+					{
+						maxerr = fabs(sol - vn);
+						xerr = x;
+					}
+					if (x - xprev < minh)
+					{
+						minh = x - xprev;
+						x2 = xprev;
+					}
+					if (x - xprev > maxh)
+					{
+						maxh = x - xprev;
+						x3 = xprev;
+					}
+					if (fabs(2 * 2 * 2 * 2 * s) > maxolp && fabs(2 * 2 * 2 * 2 * s) != INFINITY) maxolp = fabs(2 * 2 * 2 * 2 * s);
+					if (checkBox2->Checked == true) f2_list->Add(x, sol);
+					f1_list->Add(x, vn);
+					dataGridView1->Rows->Add();
+					dataGridView1->Rows[i]->Cells[0]->Value = i;
+					dataGridView1->Rows[i]->Cells[1]->Value = x;
+					dataGridView1->Rows[i]->Cells[2]->Value = floor(vn * 10000000000000000) / 10000000000000000;
+					dataGridView1->Rows[i]->Cells[4]->Value = floor(vroof * 10000000000000000) / 10000000000000000;
+					dataGridView1->Rows[i]->Cells[6]->Value = floor((vn - vroof) * 10000000000000000) / 10000000000000000;
+					dataGridView1->Rows[i]->Cells[8]->Value = floor(2 * 2 * 2 * 2 * s * 10000000000000000) / 10000000000000000;
+					dataGridView1->Rows[i]->Cells[10]->Value = floor((x - xprev) * 10000000000000000) / 10000000000000000;
+					dataGridView1->Rows[i]->Cells[11]->Value = C1;
+					dataGridView1->Rows[i]->Cells[12]->Value = C2;
+					dataGridView1->Rows[i]->Cells[13]->Value = floor(sol * 10000000000000000) / 10000000000000000;
+					dataGridView1->Rows[i]->Cells[14]->Value = floor(fabs(sol - vn) * 10000000000000000) / 10000000000000000;
+					xprev = x;
+					x = x + h;
+					i++;
+					C1 = 0; C2 = 0;
+				}
+			}
+			// Вывод справки
+			label14->Text = "n=" + i.ToString();
+			label25->Text = "b-xn=" + (xmax - xprev).ToString();
+			label26->Text = "max|ОЛП|=" + maxolp.ToString();
+			label15->Text = "Число удвоений:" + countdoub.ToString();
+			label16->Text = "Число делений:" + countdiv.ToString();
+			label17->Text = "Максимальный шаг:" + maxh.ToString() + " при x = " + x3.ToString();
+			label18->Text = "Минимальный шаг:" + minh.ToString() + " при x = " + x2.ToString();
+			label19->Text = "Максимальная ошибка:" + maxerr.ToString() + " в точке x = " + xerr.ToString();
+			label20->Text = "Задача: dU / dx = (-1) ^ 7 * 7 / 2 u";
+			label21->Text = "НУ: U(0)=u0";
+		}
+		else if (comboBox1->Text == "Основная 1")
+		{
+			dataGridView1->Columns[3]->Visible = false;
+			dataGridView1->Columns[5]->Visible = false;
+			dataGridView1->Columns[7]->Visible = false;
+			dataGridView1->Columns[9]->Visible = false;
+			dataGridView1->Columns[13]->Visible = false;
+			dataGridView1->Columns[14]->Visible = false;
+			dataGridView1->Rows->Add();
+			dataGridView1->Rows[i]->Cells[0]->Value = i;
+			dataGridView1->Rows[i]->Cells[1]->Value = x;
+			dataGridView1->Rows[i]->Cells[2]->Value = floor(vn * 10000000000000000) / 10000000000000000;
+			dataGridView1->Rows[i]->Cells[4]->Value = floor(vroof * 10000000000000000) / 10000000000000000;
+			dataGridView1->Rows[i]->Cells[6]->Value = floor((vn - vroof) * 10000000000000000) / 10000000000000000;
+			dataGridView1->Rows[i]->Cells[8]->Value = floor(2 * 2 * 2 * 2 * s * 10000000000000000) / 10000000000000000;
+			dataGridView1->Rows[i]->Cells[10]->Value = floor((x - xprev) * 10000000000000000) / 10000000000000000;
+			dataGridView1->Rows[i]->Cells[11]->Value = C1;
+			dataGridView1->Rows[i]->Cells[12]->Value = C2;
+			x = x + h; i++;
+			while (i < Nmax && (xmax - x) >= egr && !(x >= xmax) && (x - xprev) != 0 && vn != INFINITY)
+			{
+				accept1 = 1;
+				double halfRK = main1(x, h / 2., vn);
+				vroof = main1(x + h / 2., h / 2., halfRK);
+				s = (vroof - main1(x, h, vn)) / (2. * 2. * 2. * 2. - 1.);
+				if (checkBox1->Checked == true)
+				{
+					double abss = fabs(s);
+					if (abss > eps)
+					{
+						h = h / 2.;
+						accept1 = 0;
+						C2 = 1;
+						countdiv++;
+					}
+					else if (abss < eps / (2. * 2. * 2. * 2. * 2.))
+					{
+						vn = main1(x, h, vn);
+						h = 2. * h;
+						C1 = 1;
+						countdoub++;
+					}
+					else
+					{
+						vn = main1(x, h, vn);
+					}
+				}
+				else
+				{
+					vn = main1(x, h, vn);
+				}
+				//Печать в таблицу
+				if (accept1 == 1)
+				{
+					if (x - xprev < minh)
+					{
+						minh = x - xprev;
+						x2 = xprev;
+					}
+					if (x - xprev > maxh)
+					{
+						maxh = x - xprev;
+						x3 = xprev;
+					}
+					if (fabs(2 * 2 * 2 * 2 * s) > maxolp && fabs(2 * 2 * 2 * 2 * s) != INFINITY) maxolp = fabs(2 * 2 * 2 * 2 * s);
+					f1_list->Add(x, vn);
+					dataGridView1->Rows->Add();
+					dataGridView1->Rows[i]->Cells[0]->Value = i;
+					dataGridView1->Rows[i]->Cells[1]->Value = x;
+					dataGridView1->Rows[i]->Cells[2]->Value = floor(vn * 10000000000000000) / 10000000000000000;
+					dataGridView1->Rows[i]->Cells[4]->Value = floor(vroof * 10000000000000000) / 10000000000000000;
+					dataGridView1->Rows[i]->Cells[6]->Value = floor((vn - vroof) * 10000000000000000) / 10000000000000000;
+					dataGridView1->Rows[i]->Cells[8]->Value = floor(2 * 2 * 2 * 2 * s * 10000000000000000) / 10000000000000000;
+					dataGridView1->Rows[i]->Cells[10]->Value = floor((x - xprev) * 10000000000000000) / 10000000000000000;
+					dataGridView1->Rows[i]->Cells[11]->Value = C1;
+					dataGridView1->Rows[i]->Cells[12]->Value = C2;
+					xprev = x;
+					x = x + h;
+					i++;
+					C1 = 0; C2 = 0;
+				}
+			}
+			// Вывод справки
+			label14->Text = "n=" + i.ToString();
+			label25->Text = "b-xn=" + (xmax - xprev).ToString();
+			label26->Text = "max|ОЛП|=" + maxolp.ToString();
+			label15->Text = "Число удвоений:" + countdoub.ToString();
+			label16->Text = "Число делений:" + countdiv.ToString();
+			label17->Text = "Максимальный шаг:" + maxh.ToString() + " при x = " + x3.ToString();
+			label18->Text = "Минимальный шаг:" + minh.ToString() + " при x = " + x2.ToString();
+			label19->Text = "";
+			label20->Text = "Задача: dU/dx = 1 / (1+3x+x^2) *u^2 + u - u^3 * sin10x";
+			label21->Text = "НУ: U(0)=u0";
+		}
+		else 
+		{
+			dataGridView1->Columns[3]->Visible = true;
+			dataGridView1->Columns[5]->Visible = true;
+			dataGridView1->Columns[7]->Visible = true;
+			dataGridView1->Columns[9]->Visible = true;
+			dataGridView1->Columns[13]->Visible = false;
+			dataGridView1->Columns[14]->Visible = false;
+			dataGridView1->Rows->Add();
+			dataGridView1->Rows[i]->Cells[0]->Value = i;
+			dataGridView1->Rows[i]->Cells[1]->Value = x;
+			dataGridView1->Rows[i]->Cells[2]->Value = vn;
+			dataGridView1->Rows[i]->Cells[3]->Value = vn1;
+			dataGridView1->Rows[i]->Cells[4]->Value = vroof;
+			dataGridView1->Rows[i]->Cells[5]->Value = vroof1;
+			dataGridView1->Rows[i]->Cells[6]->Value = vn - vroof;
+			dataGridView1->Rows[i]->Cells[7]->Value = vn1 - vroof1;
+			dataGridView1->Rows[i]->Cells[8]->Value = 2 * 2 * 2 * 2 * s1;
+			dataGridView1->Rows[i]->Cells[9]->Value = 2 * 2 * 2 * 2 * s2;
+			dataGridView1->Rows[i]->Cells[10]->Value = x - xprev;
+			dataGridView1->Rows[i]->Cells[11]->Value = C1;
+			dataGridView1->Rows[i]->Cells[12]->Value = C2;
+			x += h; i++;
+			while (i < Nmax && (xmax - x) >= egr && !(x >= xmax) && (x - xprev) != 0 && vn != INFINITY)
+			{
+				accept1 = 1;
+				double abss;
+				double halfRK1 = main21(x, h / 2., vn, a ,b);
+				double halfRK2 = main22(x, h / 2., vn1, a, b);
+				vroof = main21(x + h / 2., h / 2., halfRK1, a ,b);
+				vroof1 = main22(x + h / 2., h / 2., halfRK2, a, b);
+				s1 = (vroof - main21(x, h, vn, a ,b)) / (2. * 2. * 2. * 2. - 1.);
+				s2 = (vroof1 - main22(x, h, vn1, a, b)) / (2. * 2. * 2. * 2. - 1.);
+				if (checkBox1->Checked == true)
+				{
+					if (fabs(s1) > fabs(s2)) abss = fabs(s1);
+					else abss = fabs(s2);
+					if (abss > eps)
+					{
+						h = h / 2.;
+						accept1 = 0;
+						C2 = 1;
+						countdiv++;
+					}
+					else if (abss < eps / (2. * 2. * 2. * 2. * 2.))
+					{
+						vn = main21(x, h, vn, a ,b);
+						vn1 = main22(x, h, vn1, a, b);
+						h = 2. * h;
+						C1 = 1;
+						countdoub++;
+					}
+					else
+					{
+						vn = main21(x, h, vn, a ,b);
+						vn1 = main22(x, h, vn1, a, b);
+					}
+				}
+				else
+				{
+					vn = main21(x, h, vn, a ,b);
+					vn1 = main22(x, h, vn1, a ,b);
+				}
+				//Печать в таблицу
+				if (accept1 == 1)
+				{
+					if (x - xprev < minh)
+					{
+						minh = x - xprev;
+						x2 = xprev;
+					}
+					if (x - xprev > maxh)
+					{
+						maxh = x - xprev;
+						x3 = xprev;
+					}
+					if (2 * 2 * 2 * 2 * abss > maxolp && 2 * 2 * 2 * 2 * abss != INFINITY) maxolp = 2 * 2 * 2 * 2 * abss;
+					f1_list->Add(x, vn);
+					f2_list->Add(x, vn1);
+					f3_list->Add(vn, vn1);
+					dataGridView1->Rows->Add();
+					dataGridView1->Rows[i]->Cells[0]->Value = i;
+					dataGridView1->Rows[i]->Cells[1]->Value = x;
+					dataGridView1->Rows[i]->Cells[2]->Value = vn;
+					dataGridView1->Rows[i]->Cells[3]->Value = vn1;
+					dataGridView1->Rows[i]->Cells[4]->Value = vroof;
+					dataGridView1->Rows[i]->Cells[5]->Value = vroof1;
+					dataGridView1->Rows[i]->Cells[6]->Value = vn - vroof;
+					dataGridView1->Rows[i]->Cells[7]->Value = vn1 - vroof1;
+					dataGridView1->Rows[i]->Cells[8]->Value = 2 * 2 * 2 * 2 * s1;
+					dataGridView1->Rows[i]->Cells[9]->Value = 2 * 2 * 2 * 2 * s2;
+					dataGridView1->Rows[i]->Cells[10]->Value = x - xprev;
+					dataGridView1->Rows[i]->Cells[11]->Value = C1;
+					dataGridView1->Rows[i]->Cells[12]->Value = C2;
+					xprev = x;
+					x += h;
+					i++;
+					C1 = 0; C2 = 0;
+				}
+			}
+			// Вывод справки
+			label14->Text = "n=" + i.ToString();
+			label25->Text = "b-xn=" + (xmax - xprev).ToString();
+			label26->Text = "max|ОЛП|=" + maxolp.ToString();
+			label15->Text = "Число удвоений:" + countdoub.ToString();
+			label16->Text = "Число делений:" + countdiv.ToString();
+			label17->Text = "Максимальный шаг:" + maxh.ToString() + " при x = " + x3.ToString();
+			label18->Text = "Минимальный шаг:" + minh.ToString() + " при x = " + x2.ToString();
+			label19->Text = "";
+			label20->Text = "Задача: d2U/dx^2 = -(a*sqrt((u')^2+1)+b)";
+			label21->Text = "НУ: U(0)=u0, U'(0)=u'0";
+		}
+		if (comboBox1->Text != "Основная 2") {
+			LineItem Curve1 = panel->AddCurve("numeric(x)", f1_list, Color::Red, SymbolType::Plus);
+			if (checkBox2->Checked == true) LineItem Curve2 = panel->AddCurve("analytical(x)", f2_list, Color::Blue, SymbolType::Circle);
+		}
+		else
+		{
+			if (checkBox3->Checked == true)
+			{
+				LineItem Curve1 = panel->AddCurve("v'n(vn)", f3_list, Color::Red, SymbolType::Plus);
+				xmin_limit = f3_list[0]->X - 1;
+				xmax_limit = f3_list[i-2]->X + 1;
+			}
+			else {
+				LineItem Curve1 = panel->AddCurve("v'(x)", f1_list, Color::Red, SymbolType::Plus);
+				LineItem Curve2 = panel->AddCurve("v(x)", f2_list, Color::Blue, SymbolType::Circle);
+			}
+		}
+
+		// Устанавливаем интересующий нас интервал по оси X
+		panel->XAxis->Scale->Min = xmin_limit;
+		panel->XAxis->Scale->Max = xmax_limit;
+		if (comboBox1->Text != "Основная 2" && checkBox3->Checked == true) {
+			panel->YAxis->Scale->Min = f3_list[0]->Y;
+			panel->YAxis->Scale->Max = f3_list[i - 2]->Y;
+		}
+/*
+		// Устанавливаем интересующий нас интервал по оси Y
+		panel->YAxis->Scale->Min = ymin_limit;
+		panel->YAxis->Scale->Max = ymax_limit;
+*/
+		// Вызываем метод AxisChange (), чтобы обновить данные об осях. 
+		// В противном случае на рисунке будет показана только часть графика, 
+		// которая умещается в интервалы по осям, установленные по умолчанию
+		zedGraphControl1->AxisChange();
+		// Обновляем график
+		zedGraphControl1->Invalidate();
+
+	}
+	private: System::Void zedGraphControl1_Load(System::Object^  sender, System::EventArgs^  e) {
+	}
+private: System::Void button3_Click(System::Object^ sender, System::EventArgs^ e) {
+
+			   GraphPane^ panel = zedGraphControl1->GraphPane;
+			   double xmin = Convert::ToDouble(textBox5->Text);
+			   double xmax = Convert::ToDouble(textBox7->Text);
+			   double ymin = Convert::ToDouble(textBox10->Text);
+			   double ymax = Convert::ToDouble(textBox11->Text);
+			   //X
+			   panel->XAxis->Scale->Min = xmin;
+			   panel->XAxis->Scale->Max = xmax;
+			   panel->YAxis->Scale->Min = ymin;
+			   panel->YAxis->Scale->Max = ymax;
+
+			   //                AxisChange (),                              . 
+			   //                                                                  , 
+			   //                                      ,                           
+			   zedGraphControl1->AxisChange();
+			   //                 
+			   zedGraphControl1->Invalidate();
+
+		   }
+
+private: System::Void comboBox1_SelectedIndexChanged(System::Object^ sender, System::EventArgs^ e) {
+}
+private: System::Void comboBox1_TextUpdate(System::Object^ sender, System::EventArgs^ e) {
+}
+private: System::Void comboBox1_TextChanged(System::Object^ sender, System::EventArgs^ e) {
+	label14->Text = "";
+	label25->Text = "";
+	label26->Text = "";
+	label15->Text = "";
+	label16->Text = "";
+	label17->Text = "";
+	label18->Text = "";
+	label19->Text = "";
+	label20->Text = "";
+	label21->Text = "";
+	GraphPane^ panel = zedGraphControl1->GraphPane;
+	panel->CurveList->Clear();
+	zedGraphControl1->Invalidate();
+	dataGridView1->Rows->Clear();
+	if (comboBox1->Text == "Тестовая") {
+		checkBox2->Enabled = true;
+		checkBox3->Enabled = false;
+		checkBox3->Checked = false;
+	}
+	else if (comboBox1->Text == "Основная 2") checkBox3->Enabled = true;
+	else
+	{
+		checkBox2->Enabled = false;
+		checkBox2->Checked = false;
+		checkBox3->Enabled = false;
+		checkBox3->Checked = false;
+	}
+}
+};
+}
