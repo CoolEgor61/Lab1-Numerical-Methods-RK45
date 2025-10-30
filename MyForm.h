@@ -36,12 +36,12 @@ namespace Graph {
 				delete components;
 			}
 		}
-	private: ZedGraph::ZedGraphControl^  zedGraphControl1;
-	private: System::Windows::Forms::Button^  button1;
-	private: System::Windows::Forms::DataGridView^  dataGridView1;
+	private: ZedGraph::ZedGraphControl^ zedGraphControl1;
+	private: System::Windows::Forms::Button^ button1;
+	private: System::Windows::Forms::DataGridView^ dataGridView1;
 	private: System::Windows::Forms::DataGridViewTextBoxColumn^ i; // Итерация
-	private: System::Windows::Forms::DataGridViewTextBoxColumn^  X; // X
-	private: System::Windows::Forms::DataGridViewTextBoxColumn^  F_1; // vn
+	private: System::Windows::Forms::DataGridViewTextBoxColumn^ X; // X
+	private: System::Windows::Forms::DataGridViewTextBoxColumn^ F_1; // vn
 	private: System::Windows::Forms::DataGridViewTextBoxColumn^ F_11; // v'n
 	private: System::Windows::Forms::DataGridViewTextBoxColumn^ F_12; // vroof
 	private: System::Windows::Forms::DataGridViewTextBoxColumn^ F_121; // v'roof
@@ -54,21 +54,14 @@ namespace Graph {
 	private: System::Windows::Forms::DataGridViewTextBoxColumn^ C2; // Кол-во делений vn
 	private: System::Windows::Forms::DataGridViewTextBoxColumn^ F_2; // Истинная траектория
 	private: System::Windows::Forms::DataGridViewTextBoxColumn^ absF_2_minus_F_1; // Ошибка
-	private: System::Windows::Forms::Label^  label1;
-	private: System::Windows::Forms::TextBox^  textBox1;
-	private: System::Windows::Forms::Label^  label2;
-	private: System::Windows::Forms::TextBox^  textBox2;
-	private: System::Windows::Forms::Label^  label3;
-	private: System::Windows::Forms::TextBox^  textBox3;
-
-
-
-
-
+	private: System::Windows::Forms::Label^ label1;
+	private: System::Windows::Forms::TextBox^ textBox1;
+	private: System::Windows::Forms::Label^ label2;
+	private: System::Windows::Forms::TextBox^ textBox2;
+	private: System::Windows::Forms::Label^ label3;
+	private: System::Windows::Forms::TextBox^ textBox3;
 	private: System::Windows::Forms::Label^ label6;
 	private: System::Windows::Forms::TextBox^ textBox6;
-
-
 	private: System::Windows::Forms::Label^ label8;
 	private: System::Windows::Forms::Label^ label9;
 	private: System::Windows::Forms::TextBox^ textBox8;
@@ -112,7 +105,7 @@ namespace Graph {
 
 
 	protected:
-	private: System::ComponentModel::IContainer^  components;
+	private: System::ComponentModel::IContainer^ components;
 
 	private:
 		/// <summary>
@@ -563,7 +556,7 @@ namespace Graph {
 			this->label12->Name = L"label12";
 			this->label12->Size = System::Drawing::Size(53, 13);
 			this->label12->TabIndex = 34;
-			this->label12->Text = L"new Ymin";
+			this->label12->Text = L"новый Ymin";
 			// 
 			// label13
 			// 
@@ -572,7 +565,7 @@ namespace Graph {
 			this->label13->Name = L"label13";
 			this->label13->Size = System::Drawing::Size(56, 13);
 			this->label13->TabIndex = 35;
-			this->label13->Text = L"new Ymax";
+			this->label13->Text = L"новый Ymax";
 			// 
 			// textBox10
 			// 
@@ -811,7 +804,7 @@ namespace Graph {
 			// dU/dx = (-1)^7 * 7/2 u;
 			// RK45;
 
-			return (- 7. / 2.)* u;
+			return (-7.0 / 2.0) * u;
 
 		}
 
@@ -823,110 +816,77 @@ namespace Graph {
 			// U(0) = u0
 			// RK45;
 
-			double f = 1. / (1. + 3. * x + x * x);
-			return f * u* u + u - u * u * u * sin(10.*x);
+			double f = 1.0 / (1.0 + 3.0 * x + x * x);
+			return f * u * u + u - u * u * u * sin(10.0 * x);
 		}
 
-		double rhs31(double x, double u, double a, double b) {
-
-			// dU/dx = y
-			// dy/dx = - g(x, u, u')
-			// // g(x, u, u') = a*sqrt((u')^2+1)+b
-			// U(0) = u0, U'(0) = u'0
-			// RK45
-
-			return u;
+		double rhs31(double x, double u, double y, double a, double b) {
+			return y;  // du/dx = y (где y - производная u')
 		}
 
-		double rhs32(double x, double u, double a, double b) {
-
-			// d2U/dx^2 = -g(x,u,u')
-			// U(0) = u0, U'(0) = u'0
-			// g(x, u, u') = a*sqrt((u')^2+1)+b
-			// RK45;
-
-			return -(a*sqrt(u*u+1)+b);
+		double rhs32(double x, double u, double y, double a, double b) {
+			return -(a * sqrt(y * y + 1) + b);  // dy/dx = -g(x,u,y)
 		}
 
-		double test1(double x, double h, double vn){
+		double test1(double x, double h, double vn) {
 
 			// dU/dx = (-1)^7 * 7/2 u;
 			// RK45;
 
 			double k1 = rhs1(x, vn);
-			double k2 = rhs1(x + h / 2., vn + h * k1 / 2.);
-			double k3 = rhs1(x + h / 2., vn + h * k2 / 2.);
+			double k2 = rhs1(x + h / 2.0, vn + h * k1 / 2.0);
+			double k3 = rhs1(x + h / 2.0, vn + h * k2 / 2.0);
 			double k4 = rhs1(x + h, vn + h * k3);
 
-			double v = vn + h / 6. * (k1 + 2. * k2 + 2. * k3 + k4);
+			double v = vn + h / 6.0 * (k1 + 2.0 * k2 + 2.0 * k3 + k4);
 
 			return v;
 		}
 
-		double sol1(double x, double c1){
+		double sol1(double x, double c1) {
 
 			// dU/dx = (-1)^7 * 7/2 u;
 			// U = c1* e ^ (-7x/2);
 
-			return c1 * exp(-7.*x/2.);
+			return c1 * exp(-7.0 * x / 2.0);
 		}
 
-		double main1(double x, double h, double vn){
-			
+		double main1(double x, double h, double vn) {
+
 			// dU/dx = f(x)*u^2+u-u^3*sin10x
 			// f(x) = 1 / (1+3x+x^2)
 			// U(0) = u0
 			// RK45;
 
 			double k1 = rhs2(x, vn);
-			double k2 = rhs2(x + h / 2., vn + h * k1 / 2.);
-			double k3 = rhs2(x + h / 2., vn + h * k2 / 2.);
+			double k2 = rhs2(x + h / 2.0, vn + h * k1 / 2.0);
+			double k3 = rhs2(x + h / 2.0, vn + h * k2 / 2.0);
 			double k4 = rhs2(x + h, vn + h * k3);
 
-			double v = vn + h / 6. * (k1 + 2. * k2 + 2. * k3 + k4);
+			double v = vn + h / 6.0 * (k1 + 2.0 * k2 + 2.0 * k3 + k4);
 
 			return v;
 		}
 
-		double main21(double x, double h, double vn, double a, double b){
-			
-			// d2U/dx^2 + g(x,u,u') = 0
-			// U(0) = u0, U'(0) = u'0
-			// g(x, u, u') = a*sqrt((u')^2+1)+b
-			// RK45;
+		void RK4_system(double x, double h, double u, double y, double a, double b,
+			double& u_out, double& y_out) {
+			double k1_u = rhs31(x, u, y, a, b);  // = y
+			double k1_y = rhs32(x, u, y, a, b);  // = -(a*sqrt(y*y+1)+b)
 
-			double k1 = rhs31(x, vn, a , b);
-			double k2 = rhs31(x + h / 2., vn + h * k1 / 2., a , b);
-			double k3 = rhs31(x + h / 2., vn + h * k2 / 2., a , b);
-			double k4 = rhs31(x + h, vn + h * k3, a , b);
+			double k2_u = rhs31(x + h / 2, u + (h / 2) * k1_u, y + (h / 2) * k1_y, a, b);
+			double k2_y = rhs32(x + h / 2, u + (h / 2) * k1_u, y + (h / 2) * k1_y, a, b);
 
-			double v = vn + h / 6. * (k1 + 2. * k2 + 2. * k3 + k4);
+			double k3_u = rhs31(x + h / 2, u + (h / 2) * k2_u, y + (h / 2) * k2_y, a, b);
+			double k3_y = rhs32(x + h / 2, u + (h / 2) * k2_u, y + (h / 2) * k2_y, a, b);
 
-			return v;
+			double k4_u = rhs31(x + h, u + h * k3_u, y + h * k3_y, a, b);
+			double k4_y = rhs32(x + h, u + h * k3_u, y + h * k3_y, a, b);
 
-			return 0;
+			u_out = u + h / 6 * (k1_u + 2 * k2_u + 2 * k3_u + k4_u);
+			y_out = y + h / 6 * (k1_y + 2 * k2_y + 2 * k3_y + k4_y);
 		}
 
-		double main22(double x, double h, double vn, double a, double b) {
-
-			// d2U/dx^2 + g(x,u,u') = 0
-			// U(0) = u0, U'(0) = u'0
-			// g(x, u, u') = a*sqrt((u')^2+1)+b
-			// RK45;
-
-			double k1 = rhs32(x, vn, a, b);
-			double k2 = rhs32(x + h / 2., vn + h * k1 / 2., a, b);
-			double k3 = rhs32(x + h / 2., vn + h * k2 / 2., a, b);
-			double k4 = rhs32(x + h, vn + h * k3, a, b);
-
-			double v = vn + h / 6. * (k1 + 2. * k2 + 2. * k3 + k4);
-
-			return v;
-
-			return 0;
-		}
-
-	private: System::Void button1_Click(System::Object^  sender, System::EventArgs^  e) {
+	private: System::Void button1_Click(System::Object^ sender, System::EventArgs^ e) {
 
 		GraphPane^ panel = zedGraphControl1->GraphPane;
 		panel->CurveList->Clear();
@@ -943,13 +903,15 @@ namespace Graph {
 		double xmin = Convert::ToDouble(textBox1->Text);
 		double xmax = Convert::ToDouble(textBox2->Text);
 
+		// Инициализируем шаг
 		double h = Convert::ToDouble(textBox3->Text);
-		double h1 = Convert::ToDouble(textBox3->Text);
 
+		// Инициализируем Н.У.
 		double u0 = Convert::ToDouble(textBox6->Text);
 		double u01 = Convert::ToDouble(textBox12->Text);
 		double cnst = u0;
 
+		// Задаем границы
 		double xmin_limit = xmin - h;
 		double xmax_limit = xmax + h;
 		double Nmax = Convert::ToDouble(textBox8->Text);
@@ -957,21 +919,20 @@ namespace Graph {
 		double egr = Convert::ToDouble(textBox4->Text);
 		double a = Convert::ToDouble(textBox13->Text);
 		double b = Convert::ToDouble(textBox14->Text);
-/*
-		double ymin_limit = -1.0;
-		double ymax_limit = 100.0;
-*/
-		// Список точек
+		/*
+				double ymin_limit = -1.0;
+				double ymax_limit = 100.0;
+		*/
+
 		int i = 0;
 		double vn = u0, vn1 = u01;
-		double vroof = vn;
-		double vroof1 = vn;
+		double vroof = vn, vroof1 = vn;
 		double sol = u0;
-		double xprev = 0.;
-		double x = 0.;
-		double s = 0.;
-		double s1 = 0., s2 = 0.;
-		bool accept1, accept2;
+		double xprev = 0.0;
+		double x = 0.0;
+		double s = 0.0;
+		double s1 = 0.0, s2 = 0.0;
+		bool accept1, end = false;
 		int C1 = 0, C2 = 0;
 		int countdoub = 0, countdiv = 0;
 		double maxh = 0., minh = h;
@@ -984,102 +945,128 @@ namespace Graph {
 			dataGridView1->Columns[9]->Visible = false;
 			dataGridView1->Columns[13]->Visible = true;
 			dataGridView1->Columns[14]->Visible = true;
+
+			// Начальная точка
 			dataGridView1->Rows->Add();
 			dataGridView1->Rows[i]->Cells[0]->Value = i;
 			dataGridView1->Rows[i]->Cells[1]->Value = x;
-			dataGridView1->Rows[i]->Cells[2]->Value = floor(vn*10000000000000000)/10000000000000000;
-			dataGridView1->Rows[i]->Cells[4]->Value = floor(vroof*10000000000000000)/10000000000000000;
-			dataGridView1->Rows[i]->Cells[6]->Value = floor((vn - vroof)*10000000000000000)/10000000000000000;
-			dataGridView1->Rows[i]->Cells[8]->Value = floor(2 * 2 * 2 * 2 * s * 10000000000000000)/ 10000000000000000;
-			dataGridView1->Rows[i]->Cells[10]->Value = floor((x - xprev)* 10000000000000000)/ 10000000000000000;
+			dataGridView1->Rows[i]->Cells[2]->Value = floor(vn * 1e16) / 1e16;
+			dataGridView1->Rows[i]->Cells[4]->Value = floor(vn * 1e16) / 1e16;  // vroof = vn в начальной точке
+			dataGridView1->Rows[i]->Cells[6]->Value = 0.0;  // Разность = 0
+			dataGridView1->Rows[i]->Cells[8]->Value = 0.0;  // ОЛП = 0
+			dataGridView1->Rows[i]->Cells[10]->Value = 0.0;  // Шаг = 0
 			dataGridView1->Rows[i]->Cells[11]->Value = C1;
 			dataGridView1->Rows[i]->Cells[12]->Value = C2;
-			dataGridView1->Rows[i]->Cells[13]->Value = floor(sol* 10000000000000000)/ 10000000000000000;
-			dataGridView1->Rows[i]->Cells[14]->Value = floor(fabs(sol - vn)* 10000000000000000)/ 10000000000000000;
-			x = x + h; i++;
-			while (i < Nmax && (xmax - x) >= egr && !(x >= xmax) && (x - xprev) != 0 && vn != INFINITY)
+			dataGridView1->Rows[i]->Cells[13]->Value = floor(sol * 1e16) / 1e16;
+			dataGridView1->Rows[i]->Cells[14]->Value = 0.0;  // Ошибка = 0
+			if (checkBox2->Checked == true)
+				f2_list->Add(x, sol);
+			f1_list->Add(x, vn);
+			x = x + h;
+			i++;  // Увеличиваем счетчик после начальной точки
+
+			while (i < Nmax && x < xmax && end == false && vn != INFINITY && (x - xprev) != 0)
 			{
-				accept1 = 1;
-				double halfRK = test1(x, h / 2., vn);
-				vroof = test1(x + h / 2., h / 2., halfRK);
-				s = (vroof - test1(x, h, vn)) / (2. * 2. * 2. * 2. - 1.);
+				accept1 = true;
+				double halfRK = test1(x-h, h / 2., vn);
+				vroof = test1(x-h + h / 2., h / 2., halfRK);
+				s = (vroof - test1(x-h, h, vn)) / 15.0;  // Правильный делитель
+				sol = sol1(x, cnst);
 				if (checkBox1->Checked == true)
 				{
 					double abss = fabs(s);
 					if (abss > eps)
 					{
 						h = h / 2.;
-						accept1 = 0;
+						accept1 = false;
 						C2 = 1;
 						countdiv++;
 					}
-					else if (abss < eps / (2. * 2. * 2. * 2. * 2.))
+					else if (abss < eps / 32.0)  // Правильный порог
 					{
-						vn = test1(x, h, vn);
+						vn = test1(x-h, h, vn);
 						h = 2. * h;
 						C1 = 1;
 						countdoub++;
 					}
 					else
 					{
-						vn = test1(x, h, vn);
+						vn = test1(x-h, h, vn);
 					}
 				}
 				else
 				{
-					vn = test1(x, h, vn);
+					vn = test1(x-h, h, vn);
 				}
-				//Печать в таблицу
-				if (accept1 == 1)
+				// Печать в таблицу
+				if (accept1 == true)
 				{
-					sol = sol1(x, cnst);
 					if (fabs(sol - vn) > maxerr)
 					{
 						maxerr = fabs(sol - vn);
 						xerr = x;
 					}
-					if (x - xprev < minh)
+					double current_h = x - xprev;
+					if (current_h < minh)
 					{
-						minh = x - xprev;
+						minh = current_h;
 						x2 = xprev;
 					}
-					if (x - xprev > maxh)
+					if (current_h > maxh)
 					{
-						maxh = x - xprev;
+						maxh = current_h;
 						x3 = xprev;
 					}
-					if (fabs(2 * 2 * 2 * 2 * s) > maxolp && fabs(2 * 2 * 2 * 2 * s) != INFINITY) maxolp = fabs(2 * 2 * 2 * 2 * s);
-					if (checkBox2->Checked == true) f2_list->Add(x, sol);
+					double e = s * 16.0;
+					if (fabs(e) > maxolp && fabs(e) != INFINITY)
+						maxolp = fabs(e);
+
+					if (checkBox2->Checked == true)
+						f2_list->Add(x, sol);
 					f1_list->Add(x, vn);
+
 					dataGridView1->Rows->Add();
 					dataGridView1->Rows[i]->Cells[0]->Value = i;
 					dataGridView1->Rows[i]->Cells[1]->Value = x;
-					dataGridView1->Rows[i]->Cells[2]->Value = floor(vn * 10000000000000000) / 10000000000000000;
-					dataGridView1->Rows[i]->Cells[4]->Value = floor(vroof * 10000000000000000) / 10000000000000000;
-					dataGridView1->Rows[i]->Cells[6]->Value = floor((vn - vroof) * 10000000000000000) / 10000000000000000;
-					dataGridView1->Rows[i]->Cells[8]->Value = floor(2 * 2 * 2 * 2 * s * 10000000000000000) / 10000000000000000;
-					dataGridView1->Rows[i]->Cells[10]->Value = floor((x - xprev) * 10000000000000000) / 10000000000000000;
+					dataGridView1->Rows[i]->Cells[2]->Value = floor(vn * 1e16) / 1e16;
+					dataGridView1->Rows[i]->Cells[4]->Value = floor(vroof * 1e16) / 1e16;
+					dataGridView1->Rows[i]->Cells[6]->Value = floor((vn - vroof) * 1e16) / 1e16;
+					dataGridView1->Rows[i]->Cells[8]->Value = floor(e * 1e16) / 1e16;
+					dataGridView1->Rows[i]->Cells[10]->Value = floor(current_h * 1e16) / 1e16;
 					dataGridView1->Rows[i]->Cells[11]->Value = C1;
 					dataGridView1->Rows[i]->Cells[12]->Value = C2;
-					dataGridView1->Rows[i]->Cells[13]->Value = floor(sol * 10000000000000000) / 10000000000000000;
-					dataGridView1->Rows[i]->Cells[14]->Value = floor(fabs(sol - vn) * 10000000000000000) / 10000000000000000;
-					xprev = x;
-					x = x + h;
-					i++;
-					C1 = 0; C2 = 0;
+					dataGridView1->Rows[i]->Cells[13]->Value = floor(sol * 1e16) / 1e16;
+					dataGridView1->Rows[i]->Cells[14]->Value = floor(fabs(sol - vn) * 1e16) / 1e16;
+
+					if (x > xmax - egr && x < xmax) end = true;
+					else {
+						xprev = x;
+						x = x + h;
+						if (xprev < xmax - egr && x > xmax)
+						{
+							while (!(xprev + h < xmax - egr))
+							{
+								h = h / 2.0;
+							}
+							x = xprev + h;
+						}
+						i++;
+						C1 = 0;
+						C2 = 0;
+					}
 				}
 			}
 			// Вывод справки
-			label14->Text = "n=" + i.ToString();
-			label25->Text = "b-xn=" + (xmax - xprev).ToString();
-			label26->Text = "max|ОЛП|=" + maxolp.ToString();
-			label15->Text = "Число удвоений:" + countdoub.ToString();
-			label16->Text = "Число делений:" + countdiv.ToString();
-			label17->Text = "Максимальный шаг:" + maxh.ToString() + " при x = " + x3.ToString();
-			label18->Text = "Минимальный шаг:" + minh.ToString() + " при x = " + x2.ToString();
-			label19->Text = "Максимальная ошибка:" + maxerr.ToString() + " в точке x = " + xerr.ToString();
+			label14->Text = "n = " + i.ToString();
+			label25->Text = "xmax-xn = " + (xmax - xprev).ToString();
+			label26->Text = "max|ОЛП| = " + maxolp.ToString();
+			label15->Text = "Число удвоений: " + countdoub.ToString();
+			label16->Text = "Число делений: " + countdiv.ToString();
+			label17->Text = "Максимальный шаг: " + maxh.ToString() + " при x = " + x3.ToString();
+			label18->Text = "Минимальный шаг: " + minh.ToString() + " при x = " + x2.ToString();
+			label19->Text = "Максимальная ошибка: " + maxerr.ToString() + " в точке x = " + xerr.ToString();
 			label20->Text = "Задача: dU / dx = (-1) ^ 7 * 7 / 2 u";
-			label21->Text = "НУ: U(0)=u0";
+			label21->Text = "НУ: U(0) = u0";
 		}
 		else if (comboBox1->Text == "Основная 1")
 		{
@@ -1089,93 +1076,118 @@ namespace Graph {
 			dataGridView1->Columns[9]->Visible = false;
 			dataGridView1->Columns[13]->Visible = false;
 			dataGridView1->Columns[14]->Visible = false;
+
+			// Начальная точка
 			dataGridView1->Rows->Add();
 			dataGridView1->Rows[i]->Cells[0]->Value = i;
 			dataGridView1->Rows[i]->Cells[1]->Value = x;
-			dataGridView1->Rows[i]->Cells[2]->Value = floor(vn * 10000000000000000) / 10000000000000000;
-			dataGridView1->Rows[i]->Cells[4]->Value = floor(vroof * 10000000000000000) / 10000000000000000;
-			dataGridView1->Rows[i]->Cells[6]->Value = floor((vn - vroof) * 10000000000000000) / 10000000000000000;
-			dataGridView1->Rows[i]->Cells[8]->Value = floor(2 * 2 * 2 * 2 * s * 10000000000000000) / 10000000000000000;
-			dataGridView1->Rows[i]->Cells[10]->Value = floor((x - xprev) * 10000000000000000) / 10000000000000000;
+			dataGridView1->Rows[i]->Cells[2]->Value = floor(vn * 1e16) / 1e16;
+			dataGridView1->Rows[i]->Cells[4]->Value = floor(vn * 1e16) / 1e16; // vroof = vn в начальной точке
+			dataGridView1->Rows[i]->Cells[6]->Value = 0.0;
+			dataGridView1->Rows[i]->Cells[8]->Value = 0.0;
+			dataGridView1->Rows[i]->Cells[10]->Value = 0.0;
 			dataGridView1->Rows[i]->Cells[11]->Value = C1;
 			dataGridView1->Rows[i]->Cells[12]->Value = C2;
-			x = x + h; i++;
-			while (i < Nmax && (xmax - x) >= egr && !(x >= xmax) && (x - xprev) != 0 && vn != INFINITY)
+			if (checkBox2->Checked == true)
+				f2_list->Add(x, sol);
+			f1_list->Add(x, vn);
+			x = x + h;
+			i++;
+
+			while (i < Nmax && x < xmax && vn != INFINITY && (x - xprev) != 0 && end == false)
 			{
-				accept1 = 1;
-				double halfRK = main1(x, h / 2., vn);
-				vroof = main1(x + h / 2., h / 2., halfRK);
-				s = (vroof - main1(x, h, vn)) / (2. * 2. * 2. * 2. - 1.);
+				accept1 = true;
+				double halfRK = main1(x - h, h / 2., vn);
+				vroof = main1(x - h + h / 2., h / 2., halfRK);
+				s = (vroof - main1(x - h, h, vn)) / 15.0;  // Правильный делитель
+
 				if (checkBox1->Checked == true)
 				{
 					double abss = fabs(s);
 					if (abss > eps)
 					{
 						h = h / 2.;
-						accept1 = 0;
+						accept1 = false;
 						C2 = 1;
 						countdiv++;
 					}
-					else if (abss < eps / (2. * 2. * 2. * 2. * 2.))
+					else if (abss < eps / 32.0) 
 					{
-						vn = main1(x, h, vn);
+						vn = main1(x - h, h, vn);
 						h = 2. * h;
 						C1 = 1;
 						countdoub++;
 					}
 					else
 					{
-						vn = main1(x, h, vn);
+						vn = main1(x - h, h, vn);
 					}
 				}
 				else
 				{
-					vn = main1(x, h, vn);
+					vn = main1(x - h, h, vn);
 				}
-				//Печать в таблицу
-				if (accept1 == 1)
+				// Печать в таблицу
+				if (accept1 == true)
 				{
-					if (x - xprev < minh)
+					double current_h = x - xprev;
+					if (current_h < minh)
 					{
-						minh = x - xprev;
+						minh = current_h;
 						x2 = xprev;
 					}
-					if (x - xprev > maxh)
+					if (current_h > maxh)
 					{
-						maxh = x - xprev;
+						maxh = current_h;
 						x3 = xprev;
 					}
-					if (fabs(2 * 2 * 2 * 2 * s) > maxolp && fabs(2 * 2 * 2 * 2 * s) != INFINITY) maxolp = fabs(2 * 2 * 2 * 2 * s);
-					f1_list->Add(x, vn);
+					double e = s * 16.0;
+					if (fabs(e) > maxolp && fabs(e) != INFINITY) maxolp = fabs(e);
+
+					f1_list->Add(x-h, vn);
 					dataGridView1->Rows->Add();
 					dataGridView1->Rows[i]->Cells[0]->Value = i;
 					dataGridView1->Rows[i]->Cells[1]->Value = x;
-					dataGridView1->Rows[i]->Cells[2]->Value = floor(vn * 10000000000000000) / 10000000000000000;
-					dataGridView1->Rows[i]->Cells[4]->Value = floor(vroof * 10000000000000000) / 10000000000000000;
-					dataGridView1->Rows[i]->Cells[6]->Value = floor((vn - vroof) * 10000000000000000) / 10000000000000000;
-					dataGridView1->Rows[i]->Cells[8]->Value = floor(2 * 2 * 2 * 2 * s * 10000000000000000) / 10000000000000000;
-					dataGridView1->Rows[i]->Cells[10]->Value = floor((x - xprev) * 10000000000000000) / 10000000000000000;
+					dataGridView1->Rows[i]->Cells[2]->Value = floor(vn * 1e16) / 1e16;
+					dataGridView1->Rows[i]->Cells[4]->Value = floor(vroof * 1e16) / 1e16;
+					dataGridView1->Rows[i]->Cells[6]->Value = floor((vn - vroof) * 1e16) / 1e16;
+					dataGridView1->Rows[i]->Cells[8]->Value = floor(e * 1e16) / 1e16;  
+					dataGridView1->Rows[i]->Cells[10]->Value = floor(current_h * 1e16) / 1e16;
 					dataGridView1->Rows[i]->Cells[11]->Value = C1;
 					dataGridView1->Rows[i]->Cells[12]->Value = C2;
-					xprev = x;
-					x = x + h;
-					i++;
-					C1 = 0; C2 = 0;
+
+					if (x > xmax - egr && x < xmax) end = true;
+					else {
+						xprev = x;
+						x = x + h;
+						if (xprev < xmax - egr && x > xmax)
+						{
+							while (!(xprev + h < xmax - egr))
+							{
+								h = h / 2.0;
+							}
+							x = xprev + h;
+						}
+						i++;
+						C1 = 0;
+						C2 = 0;
+					}
 				}
 			}
+
 			// Вывод справки
-			label14->Text = "n=" + i.ToString();
-			label25->Text = "b-xn=" + (xmax - xprev).ToString();
-			label26->Text = "max|ОЛП|=" + maxolp.ToString();
-			label15->Text = "Число удвоений:" + countdoub.ToString();
-			label16->Text = "Число делений:" + countdiv.ToString();
-			label17->Text = "Максимальный шаг:" + maxh.ToString() + " при x = " + x3.ToString();
-			label18->Text = "Минимальный шаг:" + minh.ToString() + " при x = " + x2.ToString();
+			label14->Text = "n = " + i.ToString();
+			label25->Text = "xmax-xn = " + (xmax - xprev).ToString();
+			label26->Text = "max|ОЛП| = " + maxolp.ToString();
+			label15->Text = "Число удвоений: " + countdoub.ToString();
+			label16->Text = "Число делений: " + countdiv.ToString();
+			label17->Text = "Максимальный шаг: " + maxh.ToString() + " при x = " + x3.ToString();
+			label18->Text = "Минимальный шаг: " + minh.ToString() + " при x = " + x2.ToString();
 			label19->Text = "";
 			label20->Text = "Задача: dU/dx = 1 / (1+3x+x^2) *u^2 + u - u^3 * sin10x";
-			label21->Text = "НУ: U(0)=u0";
+			label21->Text = "НУ: U(0) = u0";
 		}
-		else 
+		else
 		{
 			dataGridView1->Columns[3]->Visible = true;
 			dataGridView1->Columns[5]->Visible = true;
@@ -1183,204 +1195,360 @@ namespace Graph {
 			dataGridView1->Columns[9]->Visible = true;
 			dataGridView1->Columns[13]->Visible = false;
 			dataGridView1->Columns[14]->Visible = false;
+
+			// Начальная точка
 			dataGridView1->Rows->Add();
 			dataGridView1->Rows[i]->Cells[0]->Value = i;
 			dataGridView1->Rows[i]->Cells[1]->Value = x;
 			dataGridView1->Rows[i]->Cells[2]->Value = vn;
 			dataGridView1->Rows[i]->Cells[3]->Value = vn1;
-			dataGridView1->Rows[i]->Cells[4]->Value = vroof;
-			dataGridView1->Rows[i]->Cells[5]->Value = vroof1;
-			dataGridView1->Rows[i]->Cells[6]->Value = vn - vroof;
-			dataGridView1->Rows[i]->Cells[7]->Value = vn1 - vroof1;
-			dataGridView1->Rows[i]->Cells[8]->Value = 2 * 2 * 2 * 2 * s1;
-			dataGridView1->Rows[i]->Cells[9]->Value = 2 * 2 * 2 * 2 * s2;
-			dataGridView1->Rows[i]->Cells[10]->Value = x - xprev;
+			dataGridView1->Rows[i]->Cells[4]->Value = vn;   // vroof = vn в начальной точке
+			dataGridView1->Rows[i]->Cells[5]->Value = vn1;  // vroof1 = vn1 в начальной точке
+			dataGridView1->Rows[i]->Cells[6]->Value = 0.0;  // Разность = 0
+			dataGridView1->Rows[i]->Cells[7]->Value = 0.0;  // Разность = 0
+			dataGridView1->Rows[i]->Cells[8]->Value = 0.0;  // ОЛП = 0
+			dataGridView1->Rows[i]->Cells[9]->Value = 0.0;  // ОЛП = 0
+			dataGridView1->Rows[i]->Cells[10]->Value = 0.0; // Шаг = 0
 			dataGridView1->Rows[i]->Cells[11]->Value = C1;
 			dataGridView1->Rows[i]->Cells[12]->Value = C2;
-			x += h; i++;
-			while (i < Nmax && (xmax - x) >= egr && !(x >= xmax) && (x - xprev) != 0 && vn != INFINITY)
+
+			xprev = x;  // Сохраняем начальную точку
+			x += h;
+			i++;
+
+			while (i < Nmax && x < xmax && vn != INFINITY && (x - xprev) != 0 && end == false)
 			{
-				accept1 = 1;
-				double abss;
-				double halfRK1 = main21(x, h / 2., vn, a ,b);
-				double halfRK2 = main22(x, h / 2., vn1, a, b);
-				vroof = main21(x + h / 2., h / 2., halfRK1, a ,b);
-				vroof1 = main22(x + h / 2., h / 2., halfRK2, a, b);
-				s1 = (vroof - main21(x, h, vn, a ,b)) / (2. * 2. * 2. * 2. - 1.);
-				s2 = (vroof1 - main22(x, h, vn1, a, b)) / (2. * 2. * 2. * 2. - 1.);
+				accept1 = true;
+				double abss = 0.0;
+
+				// Временные переменные для вычислений
+				double u_full, y_full, u_half, y_half, u_half2, y_half2;
+
+				// Вычисление с полным шагом
+				RK4_system(xprev, h, vn, vn1, a, b, u_full, y_full);
+
+				// Вычисление с двумя половинными шагами
+				RK4_system(xprev, h / 2, vn, vn1, a, b, u_half, y_half);
+				RK4_system(xprev + h / 2, h / 2, u_half, y_half, a, b, u_half2, y_half2);
+
+				// Оценка погрешности
+				s1 = (u_half2 - u_full) / 15.0;
+				s2 = (y_half2 - y_full) / 15.0;
+
+				// Максимальная оценка погрешности
+				if (fabs(s1) > fabs(s2)) {
+					abss = fabs(s1);
+				}
+				else {
+					abss = fabs(s2);
+				}
+
 				if (checkBox1->Checked == true)
 				{
-					if (fabs(s1) > fabs(s2)) abss = fabs(s1);
-					else abss = fabs(s2);
 					if (abss > eps)
 					{
 						h = h / 2.;
-						accept1 = 0;
+						accept1 = false;
 						C2 = 1;
 						countdiv++;
 					}
-					else if (abss < eps / (2. * 2. * 2. * 2. * 2.))
+					else if (abss < eps / 32.0)  // Правильный порог
 					{
-						vn = main21(x, h, vn, a ,b);
-						vn1 = main22(x, h, vn1, a, b);
+						// Обновляем переменные системы
+						RK4_system(xprev, h, vn, vn1, a, b, vn, vn1);
 						h = 2. * h;
 						C1 = 1;
 						countdoub++;
 					}
 					else
 					{
-						vn = main21(x, h, vn, a ,b);
-						vn1 = main22(x, h, vn1, a, b);
+						// Обновляем переменные системы
+						RK4_system(xprev, h, vn, vn1, a, b, vn, vn1);
 					}
 				}
 				else
 				{
-					vn = main21(x, h, vn, a ,b);
-					vn1 = main22(x, h, vn1, a ,b);
+					// Обновляем переменные системы
+					RK4_system(xprev, h, vn, vn1, a, b, vn, vn1);
 				}
-				//Печать в таблицу
-				if (accept1 == 1)
+				// Печать в таблицу
+				if (accept1 == true)
 				{
-					if (x - xprev < minh)
+					double current_h = x - xprev;
+					if (current_h < minh)
 					{
-						minh = x - xprev;
+						minh = current_h;
 						x2 = xprev;
 					}
-					if (x - xprev > maxh)
+					if (current_h > maxh)
 					{
-						maxh = x - xprev;
+						maxh = current_h;
 						x3 = xprev;
 					}
-					if (2 * 2 * 2 * 2 * abss > maxolp && 2 * 2 * 2 * 2 * abss != INFINITY) maxolp = 2 * 2 * 2 * 2 * abss;
+
+					double e = abss * 16.0;
+					if (abss > maxolp && abss != INFINITY) maxolp = abss;
+
 					f1_list->Add(x, vn);
 					f2_list->Add(x, vn1);
 					f3_list->Add(vn, vn1);
+
 					dataGridView1->Rows->Add();
 					dataGridView1->Rows[i]->Cells[0]->Value = i;
 					dataGridView1->Rows[i]->Cells[1]->Value = x;
 					dataGridView1->Rows[i]->Cells[2]->Value = vn;
 					dataGridView1->Rows[i]->Cells[3]->Value = vn1;
-					dataGridView1->Rows[i]->Cells[4]->Value = vroof;
-					dataGridView1->Rows[i]->Cells[5]->Value = vroof1;
-					dataGridView1->Rows[i]->Cells[6]->Value = vn - vroof;
-					dataGridView1->Rows[i]->Cells[7]->Value = vn1 - vroof1;
-					dataGridView1->Rows[i]->Cells[8]->Value = 2 * 2 * 2 * 2 * s1;
-					dataGridView1->Rows[i]->Cells[9]->Value = 2 * 2 * 2 * 2 * s2;
-					dataGridView1->Rows[i]->Cells[10]->Value = x - xprev;
+					dataGridView1->Rows[i]->Cells[4]->Value = u_half2;  // Более точное значение
+					dataGridView1->Rows[i]->Cells[5]->Value = y_half2;  // Более точное значение
+					dataGridView1->Rows[i]->Cells[6]->Value = vn - u_half2;
+					dataGridView1->Rows[i]->Cells[7]->Value = vn1 - y_half2;
+					dataGridView1->Rows[i]->Cells[8]->Value = s1*16.0;
+					dataGridView1->Rows[i]->Cells[9]->Value = s2*16.0;
+					dataGridView1->Rows[i]->Cells[10]->Value = current_h;
 					dataGridView1->Rows[i]->Cells[11]->Value = C1;
 					dataGridView1->Rows[i]->Cells[12]->Value = C2;
-					xprev = x;
-					x += h;
-					i++;
-					C1 = 0; C2 = 0;
+
+					if (x > xmax - egr && x < xmax) end = true;
+					else {
+						xprev = x;
+						x = x + h;
+						if (xprev < xmax - egr && x > xmax)
+						{
+							while (!(xprev + h < xmax - egr))
+							{
+								h = h / 2.0;
+							}
+							x = xprev + h;
+						}
+						i++;
+						C1 = 0;
+						C2 = 0;
+					}
 				}
 			}
+
 			// Вывод справки
-			label14->Text = "n=" + i.ToString();
-			label25->Text = "b-xn=" + (xmax - xprev).ToString();
-			label26->Text = "max|ОЛП|=" + maxolp.ToString();
-			label15->Text = "Число удвоений:" + countdoub.ToString();
-			label16->Text = "Число делений:" + countdiv.ToString();
-			label17->Text = "Максимальный шаг:" + maxh.ToString() + " при x = " + x3.ToString();
-			label18->Text = "Минимальный шаг:" + minh.ToString() + " при x = " + x2.ToString();
+			label14->Text = "n = " + i.ToString();
+			label25->Text = "xmax-xn = " + (xmax - xprev).ToString();
+			label26->Text = "max|ОЛП| = " + maxolp.ToString();
+			label15->Text = "Число удвоений: " + countdoub.ToString();
+			label16->Text = "Число делений: " + countdiv.ToString();
+			label17->Text = "Максимальный шаг: " + maxh.ToString() + " при x = " + x3.ToString();
+			label18->Text = "Минимальный шаг: " + minh.ToString() + " при x = " + x2.ToString();
 			label19->Text = "";
 			label20->Text = "Задача: d2U/dx^2 = -(a*sqrt((u')^2+1)+b)";
-			label21->Text = "НУ: U(0)=u0, U'(0)=u'0";
+			label21->Text = "НУ: U(0) = u0, U'(0) = u'0";
 		}
+		// Исправленный блок построения графиков
 		if (comboBox1->Text != "Основная 2") {
-			LineItem Curve1 = panel->AddCurve("numeric(x)", f1_list, Color::Red, SymbolType::Plus);
-			if (checkBox2->Checked == true) LineItem Curve2 = panel->AddCurve("analytical(x)", f2_list, Color::Blue, SymbolType::Circle);
+			LineItem^ Curve1 = panel->AddCurve("Численное решение", f1_list, Color::Red, SymbolType::Plus);
+			if (checkBox2->Checked == true) {
+				LineItem^ Curve2 = panel->AddCurve("Точное решение", f2_list, Color::Blue, SymbolType::Circle);
+			}
 		}
 		else
 		{
 			if (checkBox3->Checked == true)
 			{
-				LineItem Curve1 = panel->AddCurve("v'n(vn)", f3_list, Color::Red, SymbolType::Plus);
-				xmin_limit = f3_list[0]->X - 1;
-				xmax_limit = f3_list[i-2]->X + 1;
+				// Фазовый портрет
+				LineItem^ Curve1 = panel->AddCurve("Фазовый портрет (u vs u')", f3_list, Color::Red, SymbolType::Plus);
+
+				// Автоматическое масштабирование для фазового портрета
+				if (f3_list->Count > 0) {
+					double minX = f3_list[0]->X, maxX = f3_list[0]->X;
+					double minY = f3_list[0]->Y, maxY = f3_list[0]->Y;
+
+					for each (PointPair ^ point in f3_list) {
+						if (point->X < minX) minX = point->X;
+						if (point->X > maxX) maxX = point->X;
+						if (point->Y < minY) minY = point->Y;
+						if (point->Y > maxY) maxY = point->Y;
+					}
+
+					// Добавить 10% запаса
+					double marginX = (maxX - minX) * 0.1;
+					double marginY = (maxY - minY) * 0.1;
+
+					panel->XAxis->Scale->Min = minX - marginX;
+					panel->XAxis->Scale->Max = maxX + marginX;
+					panel->YAxis->Scale->Min = minY - marginY;
+					panel->YAxis->Scale->Max = maxY + marginY;
+				}
 			}
 			else {
-				LineItem Curve1 = panel->AddCurve("v'(x)", f1_list, Color::Red, SymbolType::Plus);
-				LineItem Curve2 = panel->AddCurve("v(x)", f2_list, Color::Blue, SymbolType::Circle);
+				// Графики u(x) и u'(x)
+				LineItem^ Curve1 = panel->AddCurve("u(x)", f1_list, Color::Red, SymbolType::Plus);
+				LineItem^ Curve2 = panel->AddCurve("u'(x)", f2_list, Color::Blue, SymbolType::Circle);
 			}
 		}
 
-		// Устанавливаем интересующий нас интервал по оси X
-		panel->XAxis->Scale->Min = xmin_limit;
-		panel->XAxis->Scale->Max = xmax_limit;
-		if (comboBox1->Text != "Основная 2" && checkBox3->Checked == true) {
-			panel->YAxis->Scale->Min = f3_list[0]->Y;
-			panel->YAxis->Scale->Max = f3_list[i - 2]->Y;
+		// Установка пределов по осям
+		if (!(comboBox1->Text == "Основная 2" && checkBox3->Checked == true)) {
+			// Для всех случаев кроме фазового портрета используем стандартные пределы
+			panel->XAxis->Scale->Min = xmin;
+			panel->XAxis->Scale->Max = xmax;
 		}
-/*
-		// Устанавливаем интересующий нас интервал по оси Y
-		panel->YAxis->Scale->Min = ymin_limit;
-		panel->YAxis->Scale->Max = ymax_limit;
-*/
-		// Вызываем метод AxisChange (), чтобы обновить данные об осях. 
-		// В противном случае на рисунке будет показана только часть графика, 
-		// которая умещается в интервалы по осям, установленные по умолчанию
+
+		// Обновление графика
 		zedGraphControl1->AxisChange();
-		// Обновляем график
 		zedGraphControl1->Invalidate();
 
 	}
-	private: System::Void zedGraphControl1_Load(System::Object^  sender, System::EventArgs^  e) {
-	}
-private: System::Void button3_Click(System::Object^ sender, System::EventArgs^ e) {
+	private:
+		System::Void zedGraphControl1_Load(System::Object^ sender, System::EventArgs^ e) {
+			// Инициализация графика при загрузке (если требуется)
+		}
 
-			   GraphPane^ panel = zedGraphControl1->GraphPane;
-			   double xmin = Convert::ToDouble(textBox5->Text);
-			   double xmax = Convert::ToDouble(textBox7->Text);
-			   double ymin = Convert::ToDouble(textBox10->Text);
-			   double ymax = Convert::ToDouble(textBox11->Text);
-			   //X
-			   panel->XAxis->Scale->Min = xmin;
-			   panel->XAxis->Scale->Max = xmax;
-			   panel->YAxis->Scale->Min = ymin;
-			   panel->YAxis->Scale->Max = ymax;
+	private:
+		System::Void button3_Click(System::Object^ sender, System::EventArgs^ e) {
+			// Обработчик кнопки установки границ графика
+			try {
+				GraphPane^ panel = zedGraphControl1->GraphPane;
 
-			   //                AxisChange (),                              . 
-			   //                                                                  , 
-			   //                                      ,                           
-			   zedGraphControl1->AxisChange();
-			   //                 
-			   zedGraphControl1->Invalidate();
+				// Безопасное преобразование с проверкой на пустые строки
+				if (String::IsNullOrEmpty(textBox5->Text) ||
+					String::IsNullOrEmpty(textBox7->Text) ||
+					String::IsNullOrEmpty(textBox10->Text) ||
+					String::IsNullOrEmpty(textBox11->Text)) {
+					MessageBox::Show("Пожалуйста, заполните все поля границ графика.");
+					return;
+				}
 
-		   }
+				double xmin = Convert::ToDouble(textBox5->Text);
+				double xmax = Convert::ToDouble(textBox7->Text);
+				double ymin = Convert::ToDouble(textBox10->Text);
+				double ymax = Convert::ToDouble(textBox11->Text);
 
-private: System::Void comboBox1_SelectedIndexChanged(System::Object^ sender, System::EventArgs^ e) {
-}
-private: System::Void comboBox1_TextUpdate(System::Object^ sender, System::EventArgs^ e) {
-}
-private: System::Void comboBox1_TextChanged(System::Object^ sender, System::EventArgs^ e) {
-	label14->Text = "";
-	label25->Text = "";
-	label26->Text = "";
-	label15->Text = "";
-	label16->Text = "";
-	label17->Text = "";
-	label18->Text = "";
-	label19->Text = "";
-	label20->Text = "";
-	label21->Text = "";
-	GraphPane^ panel = zedGraphControl1->GraphPane;
-	panel->CurveList->Clear();
-	zedGraphControl1->Invalidate();
-	dataGridView1->Rows->Clear();
-	if (comboBox1->Text == "Тестовая") {
-		checkBox2->Enabled = true;
-		checkBox3->Enabled = false;
-		checkBox3->Checked = false;
-	}
-	else if (comboBox1->Text == "Основная 2") checkBox3->Enabled = true;
-	else
-	{
-		checkBox2->Enabled = false;
-		checkBox2->Checked = false;
-		checkBox3->Enabled = false;
-		checkBox3->Checked = false;
-	}
-}
-};
+				// Проверка корректности введенных данных
+				if (xmin >= xmax) {
+					MessageBox::Show("Минимальное значение X должно быть меньше максимального!");
+					return;
+				}
+				if (ymin >= ymax) {
+					MessageBox::Show("Минимальное значение Y должно быть меньше максимального!");
+					return;
+				}
+
+				// Проверка на разумные пределы (опционально)
+				if (xmax - xmin > 1000000 || ymax - ymin > 1000000) {
+					if (MessageBox::Show("Задан очень большой диапазон значений. Продолжить?",
+						"Предупреждение",
+						MessageBoxButtons::YesNo) == System::Windows::Forms::DialogResult::No) {
+						return;
+					}
+				}
+
+				// Установка новых границ
+				panel->XAxis->Scale->Min = xmin;
+				panel->XAxis->Scale->Max = xmax;
+				panel->YAxis->Scale->Min = ymin;
+				panel->YAxis->Scale->Max = ymax;
+
+				// Обновление графика
+				zedGraphControl1->AxisChange();
+				zedGraphControl1->Invalidate();
+			}
+			catch (FormatException^) {
+				MessageBox::Show("Ошибка: Введите корректные числовые значения для границ графика.\n" +
+					"Используйте точку как разделитель дробной части.");
+			}
+			catch (OverflowException^) {
+				MessageBox::Show("Ошибка: Введены слишком большие числа.");
+			}
+			catch (Exception^ ex) {
+				MessageBox::Show("Неожиданная ошибка при установке границ графика:\n" + ex->Message);
+			}
+		}
+
+	private:
+		System::Void comboBox1_SelectedIndexChanged(System::Object^ sender, System::EventArgs^ e) {
+			// Можно оставить пустым или добавить логику при изменении выбора
+		}
+
+	private:
+		System::Void comboBox1_TextUpdate(System::Object^ sender, System::EventArgs^ e) {
+			// Можно оставить пустым или добавить логику при обновлении текста
+		}
+
+	private:
+		System::Void comboBox1_TextChanged(System::Object^ sender, System::EventArgs^ e) {
+			// Обработчик изменения типа задачи
+			try {
+				// Сброс всех информационных меток
+				label14->Text = "";
+				label25->Text = "";
+				label26->Text = "";
+				label15->Text = "";
+				label16->Text = "";
+				label17->Text = "";
+				label18->Text = "";
+				label19->Text = "";
+				label20->Text = "";
+				label21->Text = "";
+
+				// Очистка графика
+				GraphPane^ panel = zedGraphControl1->GraphPane;
+				panel->CurveList->Clear();
+				panel->Title->Text = ""; // Очистка заголовка
+
+				// Сброс подписей осей к значениям по умолчанию
+				panel->XAxis->Title->Text = "x";
+				panel->YAxis->Title->Text = "y";
+
+				// Установка автоматического масштабирования
+				panel->XAxis->Scale->MinAuto = true;
+				panel->XAxis->Scale->MaxAuto = true;
+				panel->YAxis->Scale->MinAuto = true;
+				panel->YAxis->Scale->MaxAuto = true;
+
+				zedGraphControl1->AxisChange();
+				zedGraphControl1->Invalidate();
+
+				// Очистка таблицы результатов
+				dataGridView1->Rows->Clear();
+
+				// Настройка доступности чекбоксов в зависимости от выбранной задачи
+				String^ selectedTask = comboBox1->Text;
+
+				if (selectedTask == "Тестовая") {
+					checkBox2->Enabled = true;    // Показать точное решение
+					checkBox3->Enabled = false;   // Фазовый портрет не применим
+					checkBox3->Checked = false;
+
+					// Установка заголовка графика
+					panel->Title->Text = "Тестовая задача";
+				}
+				else if (selectedTask == "Основная 2") {
+					checkBox3->Enabled = true;    // Фазовый портрет доступен
+					checkBox2->Enabled = false;   // Точное решение недоступно
+					checkBox2->Checked = false;
+
+					// Установка заголовка графика
+					panel->Title->Text = "Основная задача №2";
+				}
+				else if (selectedTask == "Основная 1") {
+					checkBox2->Enabled = false;   // Точное решение недоступно
+					checkBox2->Checked = false;
+					checkBox3->Enabled = false;   // Фазовый портрет не применим
+					checkBox3->Checked = false;
+
+					// Установка заголовка графика
+					panel->Title->Text = "Основная задача №1";
+				}
+				else {
+					// Если выбор не сделан или не распознан
+					checkBox2->Enabled = false;
+					checkBox2->Checked = false;
+					checkBox3->Enabled = false;
+					checkBox3->Checked = false;
+				}
+
+				// Принудительное обновление интерфейса
+				this->Refresh();
+			}
+			catch (Exception^ ex) {
+				MessageBox::Show("Ошибка при изменении типа задачи:\n" + ex->Message);
+			}
+		}
+	};
 }
