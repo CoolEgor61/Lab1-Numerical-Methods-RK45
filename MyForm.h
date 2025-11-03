@@ -1211,7 +1211,9 @@ namespace Graph {
 			dataGridView1->Rows[i]->Cells[10]->Value = 0.0; // Шаг = 0
 			dataGridView1->Rows[i]->Cells[11]->Value = C1;
 			dataGridView1->Rows[i]->Cells[12]->Value = C2;
-
+			f1_list->Add(x, vn);
+			f2_list->Add(x, vn1);
+			f3_list->Add(vn, vn1);
 			xprev = x;  // Сохраняем начальную точку
 			x += h;
 			i++;
