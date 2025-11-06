@@ -1,5 +1,6 @@
 #pragma once
 #include <math.h>
+#include <algorithm>
 
 namespace Graph {
 
@@ -932,7 +933,7 @@ namespace Graph {
 		double x = 0.0;
 		double s = 0.0;
 		double s1 = 0.0, s2 = 0.0;
-		bool accept1, end = false;
+		bool accept1;
 		int C1 = 0, C2 = 0;
 		int countdoub = 0, countdiv = 0;
 		double maxh = 0., minh = h;
@@ -962,15 +963,16 @@ namespace Graph {
 			if (checkBox2->Checked == true)
 				f2_list->Add(x, sol);
 			f1_list->Add(x, vn);
+			xprev = x;
 			x = x + h;
 			i++;  // Увеличиваем счетчик после начальной точки
 
-			while (i < Nmax && x < xmax && end == false && vn != INFINITY && (x - xprev) != 0)
+			while (i < Nmax && x < xmax - egr && vn != INFINITY && (x - xprev) != 0)
 			{
 				accept1 = true;
-				double halfRK = test1(x-h, h / 2., vn);
-				vroof = test1(x-h + h / 2., h / 2., halfRK);
-				s = (vroof - test1(x-h, h, vn)) / 15.0;  // Правильный делитель
+				double halfRK = test1(xprev, h / 2., vn);
+				vroof = test1(xprev + h / 2., h / 2., halfRK);
+				s = (vroof - test1(xprev, h, vn)) / 15.0;  // Правильный делитель
 				sol = sol1(x, cnst);
 				if (checkBox1->Checked == true)
 				{
@@ -984,19 +986,19 @@ namespace Graph {
 					}
 					else if (abss < eps / 32.0)  // Правильный порог
 					{
-						vn = test1(x-h, h, vn);
+						vn = test1(xprev, h, vn);
 						h = 2. * h;
 						C1 = 1;
 						countdoub++;
 					}
 					else
 					{
-						vn = test1(x-h, h, vn);
+						vn = test1(xprev, h, vn);
 					}
 				}
 				else
 				{
-					vn = test1(x-h, h, vn);
+					vn = test1(xprev, h, vn);
 				}
 				// Печать в таблицу
 				if (accept1 == true)
@@ -1037,28 +1039,41 @@ namespace Graph {
 					dataGridView1->Rows[i]->Cells[12]->Value = C2;
 					dataGridView1->Rows[i]->Cells[13]->Value = floor(sol * 1e16) / 1e16;
 					dataGridView1->Rows[i]->Cells[14]->Value = floor(fabs(sol - vn) * 1e16) / 1e16;
-
-					if (x > xmax - egr && x < xmax) end = true;
-					else {
-						xprev = x;
-						x = x + h;
-						if (xprev < xmax - egr && x > xmax)
-						{
-							while (!(xprev + h < xmax - egr))
-							{
-								h = h / 2.0;
-							}
-							x = xprev + h;
-						}
-						i++;
-						C1 = 0;
-						C2 = 0;
+					xprev = x;
+					x = x + h;
+					if (xprev < xmax - egr && x > xmax)
+					{
+						h = xmax - xprev - egr / 2.;
+						x = xprev + h;
+						halfRK = test1(xprev, h / 2., vn);
+						vroof = test1(xprev + h / 2., h / 2., halfRK);
+						s = (vroof - test1(xprev, h, vn)) / 15.0;  // Правильный делитель
+						sol = sol1(x, cnst);
+						vn = test1(xprev, h, vn);
+						if (checkBox2->Checked == true)
+							f2_list->Add(x, sol);
+						f1_list->Add(x, vn);
+						dataGridView1->Rows->Add();
+						dataGridView1->Rows[i]->Cells[0]->Value = i;
+						dataGridView1->Rows[i]->Cells[1]->Value = x;
+						dataGridView1->Rows[i]->Cells[2]->Value = floor(vn * 1e16) / 1e16;
+						dataGridView1->Rows[i]->Cells[4]->Value = floor(vroof * 1e16) / 1e16;
+						dataGridView1->Rows[i]->Cells[6]->Value = floor((vn - vroof) * 1e16) / 1e16;
+						dataGridView1->Rows[i]->Cells[8]->Value = floor(e * 1e16) / 1e16;
+						dataGridView1->Rows[i]->Cells[10]->Value = floor(h * 1e16) / 1e16;
+						dataGridView1->Rows[i]->Cells[11]->Value = 0;
+						dataGridView1->Rows[i]->Cells[12]->Value = 0;
+						dataGridView1->Rows[i]->Cells[13]->Value = floor(sol * 1e16) / 1e16;
+						dataGridView1->Rows[i]->Cells[14]->Value = floor(fabs(sol - vn) * 1e16) / 1e16;
 					}
+					i++;
+					C1 = 0;
+					C2 = 0;
 				}
 			}
 			// Вывод справки
 			label14->Text = "n = " + i.ToString();
-			label25->Text = "xmax-xn = " + (xmax - xprev).ToString();
+			label25->Text = "xmax-xn = " + (xmax - x).ToString();
 			label26->Text = "max|ОЛП| = " + maxolp.ToString();
 			label15->Text = "Число удвоений: " + countdoub.ToString();
 			label16->Text = "Число делений: " + countdiv.ToString();
@@ -1091,15 +1106,16 @@ namespace Graph {
 			if (checkBox2->Checked == true)
 				f2_list->Add(x, sol);
 			f1_list->Add(x, vn);
+			xprev = x;
 			x = x + h;
 			i++;
 
-			while (i < Nmax && x < xmax && vn != INFINITY && (x - xprev) != 0 && end == false)
+			while (i < Nmax && x < xmax-egr && vn != INFINITY && (x - xprev) != 0)
 			{
 				accept1 = true;
-				double halfRK = main1(x - h, h / 2., vn);
-				vroof = main1(x - h + h / 2., h / 2., halfRK);
-				s = (vroof - main1(x - h, h, vn)) / 15.0;  // Правильный делитель
+				double halfRK = main1(xprev, h / 2., vn);
+				vroof = main1(xprev + h / 2., h / 2., halfRK);
+				s = (vroof - main1(xprev, h, vn)) / 15.0;  // Правильный делитель
 
 				if (checkBox1->Checked == true)
 				{
@@ -1113,19 +1129,19 @@ namespace Graph {
 					}
 					else if (abss < eps / 32.0) 
 					{
-						vn = main1(x - h, h, vn);
+						vn = main1(xprev, h, vn);
 						h = 2. * h;
 						C1 = 1;
 						countdoub++;
 					}
 					else
 					{
-						vn = main1(x - h, h, vn);
+						vn = main1(xprev, h, vn);
 					}
 				}
 				else
 				{
-					vn = main1(x - h, h, vn);
+					vn = main1(xprev, h, vn);
 				}
 				// Печать в таблицу
 				if (accept1 == true)
@@ -1144,7 +1160,7 @@ namespace Graph {
 					double e = s * 16.0;
 					if (fabs(e) > maxolp && fabs(e) != INFINITY) maxolp = fabs(e);
 
-					f1_list->Add(x-h, vn);
+					f1_list->Add(x, vn);
 					dataGridView1->Rows->Add();
 					dataGridView1->Rows[i]->Cells[0]->Value = i;
 					dataGridView1->Rows[i]->Cells[1]->Value = x;
@@ -1155,29 +1171,38 @@ namespace Graph {
 					dataGridView1->Rows[i]->Cells[10]->Value = floor(current_h * 1e16) / 1e16;
 					dataGridView1->Rows[i]->Cells[11]->Value = C1;
 					dataGridView1->Rows[i]->Cells[12]->Value = C2;
-
-					if (x > xmax - egr && x < xmax) end = true;
-					else {
-						xprev = x;
-						x = x + h;
-						if (xprev < xmax - egr && x > xmax)
-						{
-							while (!(xprev + h < xmax - egr))
-							{
-								h = h / 2.0;
-							}
-							x = xprev + h;
-						}
-						i++;
-						C1 = 0;
-						C2 = 0;
+					xprev = x;
+					x = x + h;
+					if (xprev < xmax - egr && x > xmax)
+					{
+						h = xmax - xprev - egr / 2.;
+						x = xprev + h;
+						halfRK = main1(xprev, h / 2., vn);
+						vroof = main1(xprev + h / 2., h / 2., halfRK);
+						s = (vroof - main1(xprev, h, vn)) / 15.0;  // Правильный делитель
+						vn = main1(xprev, h, vn);
+						f1_list->Add(x, vn);
+						dataGridView1->Rows->Add();
+						dataGridView1->Rows[i]->Cells[0]->Value = i;
+						dataGridView1->Rows[i]->Cells[1]->Value = x;
+						dataGridView1->Rows[i]->Cells[2]->Value = floor(vn * 1e16) / 1e16;
+						dataGridView1->Rows[i]->Cells[4]->Value = floor(vroof * 1e16) / 1e16;
+						dataGridView1->Rows[i]->Cells[6]->Value = floor((vn - vroof) * 1e16) / 1e16;
+						dataGridView1->Rows[i]->Cells[8]->Value = floor(e * 1e16) / 1e16;
+						dataGridView1->Rows[i]->Cells[10]->Value = floor(h * 1e16) / 1e16;
+						dataGridView1->Rows[i]->Cells[11]->Value = 0;
+						dataGridView1->Rows[i]->Cells[12]->Value = 0;
 					}
+					i++;
+					C1 = 0;
+					C2 = 0;
 				}
 			}
 
+
 			// Вывод справки
 			label14->Text = "n = " + i.ToString();
-			label25->Text = "xmax-xn = " + (xmax - xprev).ToString();
+			label25->Text = "xmax-xn = " + (xmax - x).ToString();
 			label26->Text = "max|ОЛП| = " + maxolp.ToString();
 			label15->Text = "Число удвоений: " + countdoub.ToString();
 			label16->Text = "Число делений: " + countdiv.ToString();
@@ -1218,7 +1243,7 @@ namespace Graph {
 			x += h;
 			i++;
 
-			while (i < Nmax && x < xmax && vn != INFINITY && (x - xprev) != 0 && end == false)
+			while (i < Nmax && x < xmax-egr && vn != INFINITY && (x - xprev) != 0)
 			{
 				accept1 = true;
 				double abss = 0.0;
@@ -1288,8 +1313,8 @@ namespace Graph {
 						x3 = xprev;
 					}
 
-					double e = abss * 16.0;
-					if (abss > maxolp && abss != INFINITY) maxolp = abss;
+					double e = std::max(s1,s2) * 16.0;
+					if (fabs(e) > maxolp && fabs(e) != INFINITY) maxolp = fabs(e);
 
 					f1_list->Add(x, vn);
 					f2_list->Add(x, vn1);
@@ -1309,29 +1334,49 @@ namespace Graph {
 					dataGridView1->Rows[i]->Cells[10]->Value = current_h;
 					dataGridView1->Rows[i]->Cells[11]->Value = C1;
 					dataGridView1->Rows[i]->Cells[12]->Value = C2;
+					xprev = x;
+					x = x + h;
+					if (xprev < xmax - egr && x > xmax)
+					{
+						h = xmax - xprev - egr / 2.;
+						x = xprev + h;
+						// Вычисление с полным шагом
+						RK4_system(xprev, h, vn, vn1, a, b, u_full, y_full);
 
-					if (x > xmax - egr && x < xmax) end = true;
-					else {
-						xprev = x;
-						x = x + h;
-						if (xprev < xmax - egr && x > xmax)
-						{
-							while (!(xprev + h < xmax - egr))
-							{
-								h = h / 2.0;
-							}
-							x = xprev + h;
-						}
-						i++;
-						C1 = 0;
-						C2 = 0;
+						// Вычисление с двумя половинными шагами
+						RK4_system(xprev, h / 2, vn, vn1, a, b, u_half, y_half);
+						RK4_system(xprev + h / 2, h / 2, u_half, y_half, a, b, u_half2, y_half2);
+
+						// Оценка погрешности
+						s1 = (u_half2 - u_full) / 15.0;
+						s2 = (y_half2 - y_full) / 15.0;
+						f1_list->Add(x, vn);
+						f2_list->Add(x, vn1);
+						f3_list->Add(vn, vn1);
+						dataGridView1->Rows->Add();
+						dataGridView1->Rows[i]->Cells[0]->Value = i;
+						dataGridView1->Rows[i]->Cells[1]->Value = x;
+						dataGridView1->Rows[i]->Cells[2]->Value = vn;
+						dataGridView1->Rows[i]->Cells[3]->Value = vn1;
+						dataGridView1->Rows[i]->Cells[4]->Value = u_half2;  // Более точное значение
+						dataGridView1->Rows[i]->Cells[5]->Value = y_half2;  // Более точное значение
+						dataGridView1->Rows[i]->Cells[6]->Value = vn - u_half2;
+						dataGridView1->Rows[i]->Cells[7]->Value = vn1 - y_half2;
+						dataGridView1->Rows[i]->Cells[8]->Value = s1 * 16.0;
+						dataGridView1->Rows[i]->Cells[9]->Value = s2 * 16.0;
+						dataGridView1->Rows[i]->Cells[10]->Value = h;
+						dataGridView1->Rows[i]->Cells[11]->Value = 0;
+						dataGridView1->Rows[i]->Cells[12]->Value = 0;
 					}
+					i++;
+					C1 = 0;
+					C2 = 0;
 				}
 			}
 
 			// Вывод справки
 			label14->Text = "n = " + i.ToString();
-			label25->Text = "xmax-xn = " + (xmax - xprev).ToString();
+			label25->Text = "xmax-xn = " + (xmax - x).ToString();
 			label26->Text = "max|ОЛП| = " + maxolp.ToString();
 			label15->Text = "Число удвоений: " + countdoub.ToString();
 			label16->Text = "Число делений: " + countdiv.ToString();
